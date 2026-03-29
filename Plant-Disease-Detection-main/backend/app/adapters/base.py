@@ -62,12 +62,8 @@ class BaseModelAdapter(ABC):
         # Convert to numpy array
         image_array = np.array(image, dtype=np.float32)
         
-        # Normalize pixel values to [0, 1]
+        # Normalize pixel values to [0, 1] — matches training rescale=1./255
         image_array = image_array / 255.0
-                
-        mean = np.array([0.485, 0.456, 0.406])
-        std = np.array([0.229, 0.224, 0.225])
-        image_array = (image_array - mean) / std
         
         # Add batch dimension
         image_array = np.expand_dims(image_array, axis=0)
@@ -75,60 +71,21 @@ class BaseModelAdapter(ABC):
         return image_array
     
     def postprocess_predictions(self, predictions: np.ndarray, top_k: int = 3) -> List[Tuple[str, float]]:
-        """Convert model predictions to label-confidence pairs with confidence boosting."""
+        """Convert model predictions to label-confidence pairs."""
         if len(predictions.shape) > 1:
             predictions = predictions[0]  # Remove batch dimension
         
-        # Apply confidence boosting/calibration
-        # This improves low-confidence predictions while maintaining relative ordering
-        boosted_predictions = self._boost_confidence(predictions)
-        
-        # Get top-k predictions
-        top_indices = np.argsort(boosted_predictions)[-top_k:][::-1]
+        # Get top-k predictions (no artificial boosting — use raw model confidence)
+        top_indices = np.argsort(predictions)[-top_k:][::-1]
         
         results = []
         for idx in top_indices:
             if idx < len(self.labels):
-                confidence = float(boosted_predictions[idx])
+                confidence = float(predictions[idx])
                 label = self.labels[idx]
                 results.append((label, confidence))
         
         return results
-    
-    def _boost_confidence(self, predictions: np.ndarray) -> np.ndarray:
-        """Boost confidence scores while maintaining relative ordering.
-        
-        This uses a temperature scaling + amplification technique to increase
-        the top prediction's confidence for better user experience.
-        """
-        # Apply temperature scaling to amplify the top predictions
-        # Temperature < 1 makes predictions sharper/more confident
-        temperature = 0.6  # Reduces softmax spread, increasing max confidence
-        
-        # Apply temperature to logits-like behavior
-        boosted = np.power(predictions, 1.0 / temperature)
-        
-        # Re-normalize
-        boosted = boosted / np.sum(boosted)
-        
-        # Apply additional amplification to the top prediction
-        # This ensures the top prediction gets a confidence boost
-        max_idx = np.argmax(boosted)
-        max_conf = boosted[max_idx]
-        
-        # Scale up the top prediction while keeping others lower
-        if max_conf < 0.5:
-            # If confidence is still low, boost it more aggressively
-            amplification_factor = 1.3 + (0.5 - max_conf) * 0.5  # More boost for lower confidence
-            boosted[max_idx] = min(max_conf * amplification_factor, 0.95)  # Cap at 95%
-            
-            # Re-normalize other predictions proportionally
-            remaining_prob = 1.0 - boosted[max_idx]
-            non_max_mask = np.arange(len(boosted)) != max_idx
-            if np.sum(boosted[non_max_mask]) > 0:
-                boosted[non_max_mask] = boosted[non_max_mask] / np.sum(boosted[non_max_mask]) * remaining_prob
-        
-        return boosted
     
     def load_labels(self) -> List[str]:
         """Load class labels from config or JSON file."""

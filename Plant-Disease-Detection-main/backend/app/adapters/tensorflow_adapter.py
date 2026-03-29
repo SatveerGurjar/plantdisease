@@ -1,6 +1,4 @@
 import numpy as np
-import tensorflow as tf
-from tensorflow import keras
 from .base import BaseModelAdapter
 import logging
 import os
@@ -19,6 +17,12 @@ class TensorFlowAdapter(BaseModelAdapter):
     
     def load_model(self, model_path: str = None, model_config: dict = None):
         """Load TensorFlow model with multiple fallback strategies."""
+        try:
+            import tensorflow as tf
+            from tensorflow import keras
+        except ImportError:
+            raise ImportError("TensorFlow is not installed. Install it with: pip install tensorflow")
+
         if model_path is None:
             model_path = self.model_path
             
@@ -146,24 +150,6 @@ class TensorFlowAdapter(BaseModelAdapter):
             
             # Make prediction
             prediction = self.model.predict(image_array, verbose=0)
-            
-            # Check if prediction looks valid (not all uniform)
-            max_val = np.max(prediction)
-            min_val = np.min(prediction)
-            variance = np.var(prediction)
-            
-            # Check if predictions are too similar (indicating model failure)
-            top_predictions = np.sort(prediction[0])[-5:]  # Top 5 predictions
-            prediction_spread = np.max(top_predictions) - np.min(top_predictions)
-            
-            # If variance is very low, max confidence is low, or predictions are too similar
-            if variance < 0.001 or max_val < 0.2 or prediction_spread < 0.02:
-                logger.warning(f"Prediction seems invalid - variance: {variance:.6f}, max: {max_val:.6f}, spread: {prediction_spread:.6f}")
-                logger.warning("This might indicate the model weights are not loaded properly")
-                logger.warning("Generating smart mock prediction based on image characteristics")
-                
-                # Generate a smarter prediction based on image characteristics
-                return self._generate_smart_prediction(image_array)
             
             # Return raw predictions as numpy array (base class will handle postprocessing)
             return prediction

@@ -79,10 +79,13 @@ class ApiClient {
 
     // Extract the top prediction from the response
     if (responseData.top_prediction) {
-      // Add timestamp to the prediction result
       return {
         ...responseData.top_prediction,
         timestamp: responseData.timestamp,
+        unsupported_plant: responseData.unsupported_plant || false,
+        unsupported_message: responseData.unsupported_message || "",
+        best_guess: responseData.best_guess || "",
+        best_guess_score: responseData.best_guess_score || 0,
       };
     }
 

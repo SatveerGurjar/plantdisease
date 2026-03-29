@@ -67,6 +67,14 @@ async def predict_disease(
         
     except HTTPException:
         raise
+    except ValueError as ve:
+        msg = str(ve)
+        if "NOT_A_PLANT" in msg:
+            raise HTTPException(
+                status_code=400,
+                detail="NOT_A_PLANT"
+            )
+        raise HTTPException(status_code=500, detail=f"Prediction failed: {msg}")
     except Exception as e:
         print(f"Prediction error: {e}")
         raise HTTPException(status_code=500, detail=f"Prediction failed: {str(e)}")

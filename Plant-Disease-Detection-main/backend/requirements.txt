@@ -6,16 +6,16 @@ pydantic==2.5.0
 pydantic-settings==2.1.0
 
 # Image processing and ML
-pillow==10.1.0
-numpy==1.26.2
-tensorflow==2.15.0
+pillow>=10.1.0
+numpy>=1.26.2
+tensorflow>=2.16.1
 
 # Optional ML frameworks (uncomment as needed)
-torch==2.1.1
-torchvision==0.16.1
-onnxruntime==1.16.3
-tf2onnx==1.16.1
-onnx==1.15.0
+# torch==2.1.1
+# torchvision==0.16.1
+# onnxruntime==1.16.3
+# tf2onnx==1.16.1
+# onnx==1.15.0
 
 # Rate limiting and middleware
 slowapi==0.1.9

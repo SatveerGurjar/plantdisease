@@ -43,6 +43,10 @@ class PredictionResponse(BaseModel):
     model_info: Dict[str, Any]
     inference_ms: int
     timestamp: str
+    unsupported_plant: bool = False
+    unsupported_message: Optional[str] = None
+    best_guess: Optional[str] = None
+    best_guess_score: Optional[float] = None
 
 
 class Prediction(BaseModel):
