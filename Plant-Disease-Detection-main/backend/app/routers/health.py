@@ -25,6 +25,8 @@ async def health_check():
             total_classes=model_info.get("total_classes", 0)
         )
         
+    except HTTPException:
+        raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Health check failed: {str(e)}")
 

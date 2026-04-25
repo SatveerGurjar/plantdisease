@@ -1,0 +1,299 @@
+nohup: ignoring input
+
+======================================================================
+  MULTI-SOURCE REAL-WORLD DATASET DOWNLOADER
+  Sources: iNaturalist + GBIF + Flickr (CC-licensed)
+  Target : 300 real-world images per class
+  Output : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Potato___Early_blight
+  Lab images    :  1000
+  Real-world    :   126  (in Potato___Early_blight/)
+  Need to fetch :   174
+
+  [iNaturalist] fetching up to 174 images …
+    [iNat]   1  inat_a1dee299f160.jpg
+    [iNat]   2  inat_39808239baa9.jpg
+    [iNat]   3  inat_388ca910b6e7.jpg
+    [iNat]   4  inat_361cd964a5ef.jpg
+    [iNat]   5  inat_e87f527d8290.jpg
+    [iNat]   6  inat_c8327d2e4815.jpg
+    [iNat]   7  inat_170b1c9166ab.jpg
+    [iNat]   8  inat_e36dbf278899.jpg
+  [iNaturalist] got 8 images
+
+  [GBIF] fetching up to 166 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 166 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Potato___Early_blight: 8
+
+──────────────────────────────────────────────────────────────────────
+  Potato___Late_blight
+  Lab images    :   152
+  Real-world    :   200  (in Potato___Late_blight/)
+  Need to fetch :   100
+
+  [iNaturalist] fetching up to 100 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 100 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 100 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Potato___Late_blight: 0
+
+──────────────────────────────────────────────────────────────────────
+  Potato___healthy
+  Lab images    :  1000
+  Real-world    :    51  (in Potato___healthy/)
+  Need to fetch :   249
+
+  [iNaturalist] fetching up to 249 images …
+    [iNat]   1  inat_083a2bd8dd82.jpg
+    [iNat]   2  inat_6ef378f4ef9f.jpg
+    [iNat]   3  inat_d597e403eb4c.jpg
+    [iNat]   4  inat_711108c35bbf.jpg
+    [iNat]   5  inat_e532adcb5d08.jpg
+    [iNat]   6  inat_51714ca5ff21.jpg
+    [iNat]   7  inat_2e058ed1ab19.jpg
+    [iNat]   8  inat_a41d23ef4f02.jpg
+    [iNat]   9  inat_de3f4a9a6efa.jpg
+    [iNat]  10  inat_2348de6149dd.jpg
+    [iNat]  11  inat_be1930678999.jpg
+    [iNat]  12  inat_08b010cd9ec6.jpg
+    [iNat]  13  inat_5a93373ee6b4.jpg
+    [iNat]  14  inat_5a2bd82d6a74.jpg
+    [iNat]  15  inat_f048d67de30c.jpg
+    [iNat]  16  inat_ec7a8551eb5a.jpg
+    [iNat]  17  inat_8b41a431caa8.jpg
+    [iNat]  18  inat_895385515ca8.jpg
+    [iNat]  19  inat_b2affc6dd76f.jpg
+    [iNat]  20  inat_064fab91094b.jpg
+    [iNat]  21  inat_9e60b985ec0a.jpg
+    [iNat]  22  inat_3fef9e336d86.jpg
+    [iNat]  23  inat_0de3ab111203.jpg
+    [iNat]  24  inat_187da9e8d570.jpg
+    [iNat]  25  inat_38975308dcdd.jpg
+    [iNat]  26  inat_bd6c5e4422d5.jpg
+    [iNat]  27  inat_526de7ba90d7.jpg
+    [iNat]  28  inat_df627d7ecd29.jpg
+    [iNat]  29  inat_a39cc9db7e8e.jpg
+    [iNat]  30  inat_76dcdaf2711d.jpg
+    [iNat]  31  inat_54f827f3ad49.jpg
+    [iNat]  32  inat_79e57cd853d9.jpg
+    [iNat]  33  inat_a3f19848324e.jpg
+    [iNat]  34  inat_2b886d7f254d.jpg
+    [iNat]  35  inat_1db5fb116696.jpg
+    [iNat]  36  inat_1ca71249d1b7.jpg
+    [iNat]  37  inat_15c293b938a7.jpg
+    [iNat]  38  inat_a61c10bba4c5.jpg
+    [iNat]  39  inat_a5dbca0045ee.jpg
+    [iNat]  40  inat_acac482abbd8.jpg
+    [iNat]  41  inat_6285c3b1932c.jpg
+    [iNat]  42  inat_f1864e6ec602.jpg
+    [iNat]  43  inat_bcb858616cfa.jpg
+    [iNat]  44  inat_166c3ebe09a3.jpg
+    [iNat]  45  inat_e67fc3ef5277.jpg
+    [iNat]  46  inat_7e3f2549ad14.jpg
+    [iNat]  47  inat_0a608158165f.jpg
+    [iNat]  48  inat_fe193fd0db27.jpg
+    [iNat]  49  inat_67a61eb59473.jpg
+    [iNat]  50  inat_1b2279b3a8bd.jpg
+    [iNat]  51  inat_e9cc1cda4cfb.jpg
+    [iNat]  52  inat_bce6539cd38f.jpg
+    [iNat]  53  inat_4b79636427b8.jpg
+    [iNat]  54  inat_d067e380d1c7.jpg
+    [iNat]  55  inat_015d6d9d3c84.jpg
+    [iNat]  56  inat_8e356b8ee831.jpg
+    [iNat]  57  inat_46ee39c59518.jpg
+    [iNat]  58  inat_8d3fdb145500.jpg
+    [iNat]  59  inat_19bd3dec4770.jpg
+    [iNat]  60  inat_ebcef9617279.jpg
+    [iNat]  61  inat_2af05cf4651c.jpg
+    [iNat]  62  inat_5188f4ba2a4c.jpg
+    [iNat]  63  inat_bab4f95dd5a3.jpg
+    [iNat]  64  inat_b46c24271a1a.jpg
+    [iNat]  65  inat_f3aa338d7060.jpg
+    [iNat]  66  inat_b2ff9b803c9e.jpg
+    [iNat]  67  inat_a37c0aa917cd.jpg
+    [iNat]  68  inat_63694b9f62d3.jpg
+    [iNat]  69  inat_52d523ec33c3.jpg
+    [iNat]  70  inat_d03de2f32759.jpg
+    [iNat]  71  inat_9eaba78a88d3.jpg
+    [iNat]  72  inat_2cd3ac351052.jpg
+    [iNat]  73  inat_133555eff237.jpg
+    [iNat]  74  inat_871f66408f00.jpg
+    [iNat]  75  inat_71d23378b671.jpg
+    [iNat]  76  inat_2f12b5ef1efd.jpg
+    [iNat]  77  inat_500a612a2bc9.jpg
+    [iNat]  78  inat_63406f8ade17.jpg
+    [iNat]  79  inat_bd18aa92c2b3.jpg
+    [iNat]  80  inat_eab3e45c95ec.jpg
+    [iNat]  81  inat_04f99087eea2.jpg
+    [iNat]  82  inat_a5f15dd86500.jpg
+    [iNat]  83  inat_a2bffa1cebdf.jpg
+    [iNat]  84  inat_981570526532.jpg
+    [iNat]  85  inat_1d770e61166a.jpg
+    [iNat]  86  inat_5d44404f723c.jpg
+    [iNat]  87  inat_2173d7b8cba5.jpg
+    [iNat]  88  inat_57ede10536f9.jpg
+    [iNat]  89  inat_030f8dd34f51.jpg
+    [iNat]  90  inat_f6c2ce44cb52.jpg
+    [iNat]  91  inat_bb79edb9f8c0.jpg
+    [iNat]  92  inat_a3fe84e43b75.jpg
+    [iNat]  93  inat_00cdd3ee0655.jpg
+    [iNat]  94  inat_412d89d1128c.jpg
+    [iNat]  95  inat_92bd6a071ee8.jpg
+    [iNat]  96  inat_c490c05e4e52.jpg
+    [iNat]  97  inat_ee353bdc6c31.jpg
+    [iNat]  98  inat_39b588177845.jpg
+    [iNat]  99  inat_bc92ed29b173.jpg
+    [iNat] 100  inat_f9d18384e518.jpg
+    [iNat] 101  inat_ca09edd3db50.jpg
+    [iNat] 102  inat_a7128ec5237e.jpg
+    [iNat] 103  inat_19fe2cb77986.jpg
+    [iNat] 104  inat_c008d9fd2a64.jpg
+    [iNat] 105  inat_41f948ada329.jpg
+    [iNat] 106  inat_c1821b07196d.jpg
+    [iNat] 107  inat_cc38a629d7c0.jpg
+    [iNat] 108  inat_642c3ccdb6b2.jpg
+    [iNat] 109  inat_9526da2d572c.jpg
+    [iNat] 110  inat_4e66305006a1.jpg
+    [iNat] 111  inat_17051cd46607.jpg
+    [iNat] 112  inat_7b56485d34b5.jpg
+    [iNat] 113  inat_34b9e7fc7cda.jpg
+    [iNat] 114  inat_7b277caba67c.jpg
+    [iNat] 115  inat_05ac245f4cbc.jpg
+    [iNat] 116  inat_e09276bb4323.jpg
+    [iNat] 117  inat_842945338e4c.jpg
+    [iNat] 118  inat_766b1bd3c0db.jpg
+    [iNat] 119  inat_b613807b3f60.jpg
+    [iNat] 120  inat_f76de477fa21.jpg
+    [iNat] 121  inat_452fb94585b8.jpg
+    [iNat] 122  inat_8b32112075a1.jpg
+    [iNat] 123  inat_015f8383c808.jpg
+    [iNat] 124  inat_57984110e74a.jpg
+    [iNat] 125  inat_4620e13df70d.jpg
+    [iNat] 126  inat_ad394cd6b4c5.jpg
+    [iNat] 127  inat_4209e2eade9b.jpg
+    [iNat] 128  inat_55e50a661d28.jpg
+    [iNat] 129  inat_e0fd2279e6ac.jpg
+    [iNat] 130  inat_4ec85a0c23a3.jpg
+    [iNat] 131  inat_c4a6bee444e6.jpg
+    [iNat] 132  inat_5a5366bbef06.jpg
+    [iNat] 133  inat_2e6d6399af5e.jpg
+    [iNat] 134  inat_58e6a2c72cda.jpg
+    [iNat] 135  inat_05cf2cad1263.jpg
+    [iNat] 136  inat_ade094fd8cb8.jpg
+    [iNat] 137  inat_81200bedde0a.jpg
+    [iNat] 138  inat_d4c399fd7961.jpg
+    [iNat] 139  inat_82ec30bdbeda.jpg
+    [iNat] 140  inat_ad255c07bd46.jpg
+    [iNat] 141  inat_895301171818.jpg
+    [iNat] 142  inat_b346c242ff28.jpg
+    [iNat] 143  inat_821ff42f8128.jpg
+    [iNat] 144  inat_5ae780bc393a.jpg
+    [iNat] 145  inat_3589a27e66d9.jpg
+    [iNat] 146  inat_082b889ce5fd.jpg
+    [iNat] 147  inat_c6a25e860cb9.jpg
+    [iNat] 148  inat_37077f6d8719.jpg
+    [iNat] 149  inat_2fc7419f3887.jpg
+    [iNat] 150  inat_447de4ef4331.jpg
+    [iNat] 151  inat_a803125fb0ed.jpg
+    [iNat] 152  inat_7c60e2faea30.jpg
+    [iNat] 153  inat_553c46fce042.jpg
+    [iNat] 154  inat_10fc2a111c2b.jpg
+    [iNat] 155  inat_c028ee1b8f50.jpg
+    [iNat] 156  inat_e3b4e25cda85.jpg
+    [iNat] 157  inat_08fc5c6230d1.jpg
+    [iNat] 158  inat_586654cfaeb4.jpg
+    [iNat] 159  inat_3e7a972286f3.jpg
+    [iNat] 160  inat_90bfe29f9610.jpg
+    [iNat] 161  inat_24fdfc7c3dd8.jpg
+    [iNat] 162  inat_6c0ab70355a8.jpg
+    [iNat] 163  inat_1383c04ba320.jpg
+    [iNat] 164  inat_3d925098883c.jpg
+    [iNat] 165  inat_d075d142cbbc.jpg
+    [iNat] 166  inat_ce4b81580b35.jpg
+    [iNat] 167  inat_7cc8e66b801d.jpg
+    [iNat] 168  inat_7689994003b3.jpg
+    [iNat] 169  inat_b6c38c024849.jpg
+    [iNat] 170  inat_8cf5f90d0a42.jpg
+    [iNat] 171  inat_3dcf40f287e3.jpg
+    [iNat] 172  inat_0d9053ba22de.jpg
+    [iNat] 173  inat_3fbbf531ef16.jpg
+    [iNat] 174  inat_59244173cae8.jpg
+    [iNat] 175  inat_91a6e4cea6b7.jpg
+    [iNat] 176  inat_580a71f0aeb4.jpg
+    [iNat] 177  inat_aa32bf89fd20.jpg
+    [iNat] 178  inat_610d03f11000.jpg
+    [iNat] 179  inat_c54d605c8475.jpg
+    [iNat] 180  inat_a430f740e7d8.jpg
+    [iNat] 181  inat_ed60b17a4cb5.jpg
+    [iNat] 182  inat_6f03d55fc1e0.jpg
+    [iNat] 183  inat_fe9d7085b3f5.jpg
+    [iNat] 184  inat_5166aa3f8321.jpg
+    [iNat] 185  inat_8777bdc62224.jpg
+    [iNat] 186  inat_29a8040fa1a5.jpg
+    [iNat] 187  inat_3b5752ed4784.jpg
+    [iNat] 188  inat_0ddfbe607e03.jpg
+    [iNat] 189  inat_be8ca4e89bfe.jpg
+    [iNat] 190  inat_3826278fdb19.jpg
+    [iNat] 191  inat_394c51b44942.jpg
+    [iNat] 192  inat_df8160e68ce9.jpg
+    [iNat] 193  inat_741cfc06ab34.jpg
+    [iNat] 194  inat_a22ccdda20bc.jpg
+    [iNat] 195  inat_ffcb6d58d9f0.jpg
+    [iNat] 196  inat_362e19cce626.jpg
+    [iNat] 197  inat_cf939c20103e.jpg
+    [iNat] 198  inat_58d58062a4ff.jpg
+    [iNat] 199  inat_04ac9e7e454d.jpg
+    [iNat] 200  inat_64f2dc4cfb49.jpg
+    [iNat] 201  inat_52bd8dcb05e2.jpg
+    [iNat] 202  inat_5bd294ad86b7.jpg
+    [iNat] 203  inat_e4328fe3568f.jpg
+    [iNat] 204  inat_4aa8a6687055.jpg
+    [iNat] 205  inat_fd889d7fadfc.jpg
+    [iNat] 206  inat_607f792cb1d4.jpg
+    [iNat] 207  inat_b5f3e71558cd.jpg
+    [iNat] 208  inat_4c0b568197a6.jpg
+    [iNat] 209  inat_50ad22468fb0.jpg
+    [iNat] 210  inat_94edd323970c.jpg
+    [iNat] 211  inat_778addd7dca9.jpg
+    [iNat] 212  inat_ccfa741991aa.jpg
+    [iNat] 213  inat_925da6faeeef.jpg
+    [iNat] 214  inat_929c46e85657.jpg
+    [iNat] 215  inat_26bf2f770728.jpg
+    [iNat] 216  inat_828ae8c9889a.jpg
+    [iNat] 217  inat_a4e5f13210e1.jpg
+    [iNat] 218  inat_eff995f403e3.jpg
+    [iNat] 219  inat_42c4f437d970.jpg
+    [iNat] 220  inat_a8a3d6792635.jpg
+    [iNat] 221  inat_4f5d65af6732.jpg
+    [iNat] 222  inat_b19088b482c4.jpg
+    [iNat] 223  inat_32710111cba6.jpg
+    [iNat] 224  inat_c1a1157b5bb8.jpg
+    [iNat] 225  inat_f16c6aaeb1d3.jpg
+  [iNaturalist] got 225 images
+
+  [GBIF] fetching up to 24 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 24 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Potato___healthy: 225
+
+======================================================================
+  DONE — 233 images downloaded across all classes
+  Real-world data saved to: /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+  Next step: retrain with --realworld-dir plant_data/realworld
+======================================================================
+

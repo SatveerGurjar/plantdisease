@@ -1,0 +1,404 @@
+nohup: ignoring input
+
+======================================================================
+  EXTRA SOURCES DOWNLOADER — Wikimedia Commons + DDG
+  Target : 800 real-world images per class
+  Fills only  classes below target after primary download
+======================================================================
+
+────────────────────────────────────────────────────────────
+  Apple___Apple_scab
+  Real-world images :   232
+  Need to fetch     :   568
+
+  [Wikimedia] fetching up to 568 images …
+    [Wiki]   1  wiki_8b65e96b22dd.jpg
+    [Wiki]   2  wiki_0b07aaaef8d3.jpg
+    [Wiki]   3  wiki_35f948ec0a25.jpg
+    [Wiki]   4  wiki_00435f57e1b2.jpg
+    [Wiki]   5  wiki_50334bcb78ec.jpg
+    [Wiki]   6  wiki_27b706e61a99.jpg
+  [Wikimedia] got 6 images
+
+  [DDG] fetching up to 562 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 6 for Apple___Apple_scab
+
+────────────────────────────────────────────────────────────
+  Apple___Cedar_apple_rust
+  Real-world images :   791
+  Need to fetch     :     9
+
+  [Wikimedia] fetching up to 9 images …
+    [Wiki]   1  wiki_bdc4342fc223.jpg
+    [Wiki]   2  wiki_5b42afffda31.jpg
+  [Wikimedia] got 2 images
+
+  [DDG] fetching up to 7 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 2 for Apple___Cedar_apple_rust
+
+────────────────────────────────────────────────────────────
+  Apple___Black_rot
+  Real-world images :    27
+  Need to fetch     :   773
+
+  [Wikimedia] fetching up to 773 images …
+    [Wiki]   1  wiki_8b65e96b22dd.jpg
+    [Wiki]   2  wiki_0b07aaaef8d3.jpg
+  [Wikimedia] got 2 images
+
+  [DDG] fetching up to 771 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 2 for Apple___Black_rot
+
+────────────────────────────────────────────────────────────
+  Apple___healthy
+  Real-world images :   762
+  Need to fetch     :    38
+
+  [Wikimedia] fetching up to 38 images …
+    [Wiki]   1  wiki_2b478d070d24.jpg
+    [Wiki]   2  wiki_9ba0f66a0955.jpg
+    [Wiki]   3  wiki_8b65e96b22dd.jpg
+    [Wiki]   4  wiki_0b07aaaef8d3.jpg
+  [Wikimedia] got 4 images
+
+  [DDG] fetching up to 34 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 4 for Apple___healthy
+
+────────────────────────────────────────────────────────────
+  Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  Real-world images :     4
+  Need to fetch     :   796
+
+  [Wikimedia] fetching up to 796 images …
+  [Wikimedia] got 0 images
+
+  [DDG] fetching up to 796 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 0 for Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+
+────────────────────────────────────────────────────────────
+  Corn_(maize)___Common_rust_
+  Real-world images :    12
+  Need to fetch     :   788
+
+  [Wikimedia] fetching up to 788 images …
+    [Wiki]   1  wiki_2dc65a9a250b.jpg
+  [Wikimedia] got 1 images
+
+  [DDG] fetching up to 787 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 1 for Corn_(maize)___Common_rust_
+
+────────────────────────────────────────────────────────────
+  Corn_(maize)___Northern_Leaf_Blight
+  Real-world images :     3
+  Need to fetch     :   797
+
+  [Wikimedia] fetching up to 797 images …
+    [Wiki]   1  wiki_282006665a0d.jpg
+    [Wiki]   2  wiki_ac2414f573de.jpg
+    [Wiki]   3  wiki_63489d50f931.jpg
+  [Wikimedia] got 3 images
+
+  [DDG] fetching up to 794 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 3 for Corn_(maize)___Northern_Leaf_Blight
+
+────────────────────────────────────────────────────────────
+  Corn_(maize)___healthy
+  Real-world images :   800
+  Need to fetch     :     0
+  → Already at target.
+
+────────────────────────────────────────────────────────────
+  Grape___Black_rot
+  Real-world images :   135
+  Need to fetch     :   665
+
+  [Wikimedia] fetching up to 665 images …
+    [Wiki]   1  wiki_2127c0b08fac.jpg
+    [Wiki]   2  wiki_e56f221d28f3.jpg
+    [Wiki]   3  wiki_e7a57ab7457f.jpg
+    [Wiki]   4  wiki_737a37b8e1f5.jpg
+    [Wiki]   5  wiki_5b36fad84b7b.jpg
+    [Wiki]   6  wiki_8d53758ee88a.jpg
+    [Wiki]   7  wiki_a4ec17d5a3aa.jpg
+    [Wiki]   8  wiki_8b65e96b22dd.jpg
+    [Wiki]   9  wiki_37f3e99a2924.jpg
+    [Wiki]  10  wiki_0b07aaaef8d3.jpg
+    [Wiki]  11  wiki_2dc65a9a250b.jpg
+  [Wikimedia] got 11 images
+
+  [DDG] fetching up to 654 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 11 for Grape___Black_rot
+
+────────────────────────────────────────────────────────────
+  Grape___Esca_(Black_Measles)
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_a127384b3e32.jpg
+  [Wikimedia] got 1 images
+
+  [DDG] fetching up to 799 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 1 for Grape___Esca_(Black_Measles)
+
+────────────────────────────────────────────────────────────
+  Grape___Leaf_blight_(Isariopsis_Leaf_Spot)
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_a4ec17d5a3aa.jpg
+    [Wiki]   2  wiki_8b65e96b22dd.jpg
+    [Wiki]   3  wiki_57ba3867a80c.jpg
+    [Wiki]   4  wiki_0b07aaaef8d3.jpg
+    [Wiki]   5  wiki_2dc65a9a250b.jpg
+  [Wikimedia] got 5 images
+
+  [DDG] fetching up to 795 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 5 for Grape___Leaf_blight_(Isariopsis_Leaf_Spot)
+
+────────────────────────────────────────────────────────────
+  Grape___healthy
+  Real-world images :   723
+  Need to fetch     :    77
+
+  [Wikimedia] fetching up to 77 images …
+    [Wiki]   1  wiki_8b65e96b22dd.jpg
+    [Wiki]   2  wiki_0b07aaaef8d3.jpg
+  [Wikimedia] got 2 images
+
+  [DDG] fetching up to 75 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 2 for Grape___healthy
+
+────────────────────────────────────────────────────────────
+  Potato___Early_blight
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_a4ec17d5a3aa.jpg
+    [Wiki]   2  wiki_a6b8cc4ff0ba.jpg
+    [Wiki]   3  wiki_f2c220ed5143.jpg
+    [Wiki]   4  wiki_cd74933bed4e.jpg
+    [Wiki]   5  wiki_0b07aaaef8d3.jpg
+    [Wiki]   6  wiki_2dc65a9a250b.jpg
+  [Wikimedia] got 6 images
+
+  [DDG] fetching up to 794 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 6 for Potato___Early_blight
+
+────────────────────────────────────────────────────────────
+  Potato___Late_blight
+  Real-world images :    36
+  Need to fetch     :   764
+
+  [Wikimedia] fetching up to 764 images …
+    [Wiki]   1  wiki_a4ec17d5a3aa.jpg
+    [Wiki]   2  wiki_000a3f00465b.jpg
+    [Wiki]   3  wiki_f2c220ed5143.jpg
+    [Wiki]   4  wiki_49e9f3804cef.jpg
+    [Wiki]   5  wiki_7fb0915fe453.jpg
+    [Wiki]   6  wiki_f577f8e612aa.jpg
+    [Wiki]   7  wiki_0b07aaaef8d3.jpg
+  [Wikimedia] got 7 images
+
+  [DDG] fetching up to 757 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 7 for Potato___Late_blight
+
+────────────────────────────────────────────────────────────
+  Potato___healthy
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_0b07aaaef8d3.jpg
+  [Wikimedia] got 1 images
+
+  [DDG] fetching up to 799 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 1 for Potato___healthy
+
+────────────────────────────────────────────────────────────
+  Tomato___Bacterial_spot
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_92adee32eb96.jpg
+  [Wikimedia] got 1 images
+
+  [DDG] fetching up to 799 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 1 for Tomato___Bacterial_spot
+
+────────────────────────────────────────────────────────────
+  Tomato___Early_blight
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_a4ec17d5a3aa.jpg
+    [Wiki]   2  wiki_c2003f1cb3df.jpg
+  [Wikimedia] got 2 images
+
+  [DDG] fetching up to 798 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 2 for Tomato___Early_blight
+
+────────────────────────────────────────────────────────────
+  Tomato___Late_blight
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_a4ec17d5a3aa.jpg
+  [Wikimedia] got 1 images
+
+  [DDG] fetching up to 799 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 1 for Tomato___Late_blight
+
+────────────────────────────────────────────────────────────
+  Tomato___Leaf_Mold
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+  [Wikimedia] got 0 images
+
+  [DDG] fetching up to 800 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 0 for Tomato___Leaf_Mold
+
+────────────────────────────────────────────────────────────
+  Tomato___Septoria_leaf_spot
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_af5bac9a01b3.jpg
+    [Wiki]   2  wiki_7bd94a80c054.jpg
+    [Wiki]   3  wiki_c718d26d30ec.jpg
+  [Wikimedia] got 3 images
+
+  [DDG] fetching up to 797 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 3 for Tomato___Septoria_leaf_spot
+
+────────────────────────────────────────────────────────────
+  Tomato___Spider_mites Two-spotted_spider_mite
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_37d8e6d27bbd.jpg
+    [Wiki]   2  wiki_12a9e30c0581.jpg
+  [Wikimedia] got 2 images
+
+  [DDG] fetching up to 798 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 2 for Tomato___Spider_mites Two-spotted_spider_mite
+
+────────────────────────────────────────────────────────────
+  Tomato___Target_Spot
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_142f9ef51604.jpg
+    [Wiki]   2  wiki_4826ce231741.jpg
+  [Wikimedia] got 2 images
+
+  [DDG] fetching up to 798 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 2 for Tomato___Target_Spot
+
+────────────────────────────────────────────────────────────
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_d33866598023.jpg
+    [Wiki]   2  wiki_ae9c2f5355a1.jpg
+    [Wiki]   3  wiki_7a4915c1f8f9.jpg
+  [Wikimedia] got 3 images
+
+  [DDG] fetching up to 797 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 3 for Tomato___Tomato_Yellow_Leaf_Curl_Virus
+
+────────────────────────────────────────────────────────────
+  Tomato___Tomato_mosaic_virus
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_e158d2e464a7.jpg
+    [Wiki]   2  wiki_16d49bb57cf0.jpg
+    [Wiki]   3  wiki_65c164a6565b.jpg
+    [Wiki]   4  wiki_186a7fcefed7.jpg
+    [Wiki]   5  wiki_0827efae5784.jpg
+    [Wiki]   6  wiki_d2600b5d9626.jpg
+    [Wiki]   7  wiki_942e567bf182.jpg
+    [Wiki]   8  wiki_cd01e3b1cb55.jpg
+  [Wikimedia] got 8 images
+
+  [DDG] fetching up to 792 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 8 for Tomato___Tomato_mosaic_virus
+
+────────────────────────────────────────────────────────────
+  Tomato___healthy
+  Real-world images :     0
+  Need to fetch     :   800
+
+  [Wikimedia] fetching up to 800 images …
+    [Wiki]   1  wiki_3888a3cf7c5f.jpg
+  [Wikimedia] got 1 images
+
+  [DDG] fetching up to 799 images …
+  [DDG] got 0 images
+
+  ✅  Extra sources: 1 for Tomato___healthy
+
+======================================================================
+  DONE — 74 extra images downloaded
+======================================================================
+

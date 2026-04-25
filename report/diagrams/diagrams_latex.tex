@@ -1,0 +1,119 @@
+% ============================================================
+%  Plant Disease Detection System — All UML Diagrams
+%  Paste this block into your LaTeX report chapter.
+%  Place the /report/diagrams/ folder next to your .tex file,
+%  or adjust the path prefix in \graphicspath{} below.
+% ============================================================
+
+% Add in your preamble (if not already present):
+% \usepackage{graphicx}
+% \usepackage{float}
+% \graphicspath{{diagrams/}}
+
+% ----------------------------------------------------------
+\section{System Design Diagrams}
+
+% ----------------------------------------------------------
+\subsection{Use Case Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{diagrams/usecase_diagram.png}
+    \caption{Use Case Diagram — Plant Disease Detection System}
+    \label{fig:usecase}
+\end{figure}
+
+The use case diagram captures the interactions between two primary actors — the
+\textbf{Farmer/User} and the \textbf{System Administrator} — and the system.
+The farmer uploads a plant image, receives a disease prediction and treatment
+recommendation. The administrator manages API keys, monitors audit logs, and
+configures the system.
+
+% ----------------------------------------------------------
+\subsection{Activity Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{diagrams/activity_diagram.png}
+    \caption{Activity Diagram — Disease Detection Workflow}
+    \label{fig:activity}
+\end{figure}
+
+The activity diagram shows the end-to-end flow from image selection through
+client-side validation, HTTP submission, server-side authentication, rate-limit
+checking, image pre-processing, ML inference with temperature scaling and
+out-of-distribution (OOD) detection, result aggregation, and final rendering of
+the diagnosis on the frontend.
+
+% ----------------------------------------------------------
+\subsection{Data Flow Diagram}
+
+\subsubsection{Level 0 — Context Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{diagrams/dfd_level0.png}
+    \caption{DFD Level 0 (Context Diagram) — Plant Disease Detection System}
+    \label{fig:dfd0}
+\end{figure}
+
+The context diagram shows the system boundary. The farmer/user provides a plant
+image and receives a diagnosis; the administrator provides configuration and reads
+audit logs.
+
+\subsubsection{Level 1 — Detailed Data Flow}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{diagrams/dfd_level1.png}
+    \caption{DFD Level 1 — Internal Data Flows}
+    \label{fig:dfd1}
+\end{figure}
+
+The level-1 DFD decomposes the system into five processes:
+\textbf{P1 Image Upload \& Validation}, \textbf{P2 Image Pre-processing},
+\textbf{P3 ML Inference \& OOD Detection}, \textbf{P4 Result Aggregation}, and
+\textbf{P5 Security \& Rate Limiting}. Three data stores support these processes:
+the ML Model (MobileNetV2 weights), the Disease Configuration JSON (symptoms,
+treatments, severity), and the Audit Logs.
+
+% ----------------------------------------------------------
+\subsection{Class Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{diagrams/class_diagram.png}
+    \caption{Class Diagram — Backend Object Model}
+    \label{fig:class}
+\end{figure}
+
+The class diagram shows the main backend classes.
+\texttt{ModelService} orchestrates inference; it delegates image pre-processing
+and forward-pass execution to one of three interchangeable adapters
+(\texttt{TensorFlowAdapter}, \texttt{PyTorchAdapter}, \texttt{ONNXAdapter})
+through the abstract \texttt{BaseAdapter} interface.
+\texttt{ConfigManager} supplies disease metadata.
+The Pydantic models (\texttt{PredictionResult}, \texttt{PredictionResponse},
+\texttt{TreatmentInfo}, \texttt{HealthResponse}) define the API contract.
+\texttt{SecurityAuditLogger} and \texttt{ResponseCache} handle cross-cutting
+concerns.
+
+% ----------------------------------------------------------
+\subsection{Sequence Diagram}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{diagrams/sequence_diagram.png}
+    \caption{Sequence Diagram — Disease Prediction Request Lifecycle}
+    \label{fig:sequence}
+\end{figure}
+
+The sequence diagram captures the full lifecycle of a prediction request.
+On startup the backend loads the ML model and disease configuration.
+At request time the frontend submits the image; the API applies rate-limiting and
+optional API-key authentication, validates the file, then calls
+\texttt{ModelService.predict()}. The service pre-processes the image, runs the
+forward pass through \texttt{BaseAdapter}, applies temperature scaling ($T=2.0$),
+computes Shannon entropy for OOD detection, enriches the top predictions with
+disease metadata from \texttt{ConfigManager}, and returns a
+\texttt{PredictionResponse} JSON to the frontend for display.

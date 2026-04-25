@@ -1,0 +1,21 @@
+@startuml DFD_Level0
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam rectangle {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+}
+skinparam shadowing false
+
+title Plant Disease Detection System — DFD Level 0 (Context Diagram)
+
+rectangle "Farmer / User" as User #DAE8FC
+rectangle "Plant Disease\nDetection System" as System #D5E8D4
+rectangle "System\nAdministrator" as Admin #FFE6CC
+
+User --> System : Plant Image\n(JPEG / PNG / WebP)
+System --> User : Disease Name, Confidence,\nSeverity & Treatment Plan
+
+Admin --> System : API Keys,\nSystem Configuration
+System --> Admin : Health Status,\nAudit Logs, Model Info
+@enduml

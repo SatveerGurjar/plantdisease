@@ -1,0 +1,63 @@
+nohup: ignoring input
+
+======================================================================
+  MULTI-SOURCE REAL-WORLD DATASET DOWNLOADER
+  Sources: iNaturalist + GBIF + Flickr (CC-licensed)
+  Target : 300 real-world images per class
+  Output : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Apple___Apple_scab
+  Lab images    :   630
+  Real-world    :   238  (in Apple___Apple_scab/)
+  Need to fetch :    62
+
+  [iNaturalist] fetching up to 62 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 62 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 62 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Apple___Apple_scab: 0
+
+──────────────────────────────────────────────────────────────────────
+  Apple___Cedar_apple_rust
+  Lab images    :   275
+  Real-world    :   793  (in Apple___Cedar_apple_rust/)
+  Need to fetch :     0
+  → Already at target. Skipping.
+
+──────────────────────────────────────────────────────────────────────
+  Apple___Black_rot
+  Lab images    :   621
+  Real-world    :   200  (in Apple___Black_rot/)
+  Need to fetch :   100
+
+  [iNaturalist] fetching up to 100 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 100 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 100 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Apple___Black_rot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Apple___healthy
+  Lab images    :  1645
+  Real-world    :   766  (in Apple___healthy/)
+  Need to fetch :     0
+  → Already at target. Skipping.
+
+======================================================================
+  DONE — 0 images downloaded across all classes
+  Real-world data saved to: /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+  Next step: retrain with --realworld-dir plant_data/realworld
+======================================================================
+

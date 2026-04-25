@@ -1,0 +1,78 @@
+@startuml UseCase_Diagram
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam usecase {
+  BackgroundColor #D5E8D4
+  BorderColor #82B366
+  ArrowColor #666666
+}
+skinparam actor {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+}
+skinparam packageBackgroundColor #FFF9C4
+skinparam packageBorderColor #D6B656
+skinparam shadowing false
+
+title Plant Disease Detection System — Use Case Diagram
+
+left to right direction
+
+actor "Farmer / User" as User
+actor "System Administrator" as Admin
+
+rectangle "Plant Disease Detection System" {
+
+  package "Image Analysis" {
+    usecase "Upload Plant Image"         as UC1
+    usecase "Validate Image File"        as UC2
+    usecase "Detect Plant Disease"       as UC3
+    usecase "View Prediction Results"    as UC4
+    usecase "View Treatment Recommendation" as UC5
+    usecase "View Disease Severity"      as UC6
+  }
+
+  package "System Information" {
+    usecase "View Supported Plant Species" as UC7
+    usecase "Check System Health"        as UC8
+    usecase "View Model Information"     as UC9
+  }
+
+  package "Administration" {
+    usecase "Manage API Keys"            as UC10
+    usecase "Monitor Audit Logs"         as UC11
+    usecase "Configure Rate Limits"      as UC12
+  }
+}
+
+' User associations
+User --> UC1
+User --> UC4
+User --> UC7
+
+' Include relationships
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC4 ..> UC5 : <<extend>>
+UC4 ..> UC6 : <<extend>>
+
+' Admin associations
+Admin --> UC8
+Admin --> UC9
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+
+note right of UC3
+  ML Model analyses image using
+  MobileNetV2 (25 disease classes).
+  Applies temperature scaling
+  and OOD detection.
+end note
+
+note right of UC2
+  Validates: file type (JPEG/PNG/WebP),
+  file size (max 10 MB)
+end note
+@enduml

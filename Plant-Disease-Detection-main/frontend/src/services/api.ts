@@ -86,6 +86,11 @@ class ApiClient {
         unsupported_message: responseData.unsupported_message || "",
         best_guess: responseData.best_guess || "",
         best_guess_score: responseData.best_guess_score || 0,
+        is_ood: responseData.is_ood || false,
+        prediction_entropy: responseData.prediction_entropy || 0,
+        scene_warning: responseData.scene_warning || false,
+        scene_message: responseData.scene_message || "",
+        outdoor_note: responseData.outdoor_note || "",
       };
     }
 

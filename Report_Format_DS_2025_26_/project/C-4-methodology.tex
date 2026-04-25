@@ -1,0 +1,115 @@
+\chapter{Methodology and Team}
+\section{Introduction to Agile Methodology}
+\paragraph{}
+Agile Methodology is a way to manage projects by breaking them into smaller parts. It focuses on working together and making constant improvements. Teams plan, work on the project, and then review how things are going in a repeating cycle.
+
+It focuses on delivering smaller pieces of work regularly instead of one big launch.
+This allows teams to adapt to changes quickly and provide customer value faster.
+Major companies like Facebook, Google, and Amazon use Agile because of its adaptability and customer-focused approach.
+Prioritize flexibility, collaboration, and customer satisfaction.
+Following is a diagrammatic representation of different phases of Agile model.
+\begin{figure}[H]
+  \centering
+    \includegraphics[scale=0.35]{project/images/agile.png}\\
+  \caption{Agile model}
+\end{figure}
+
+\paragraph{}The sequential phases in Agile model are-
+\begin{enumerate}
+    \item \textbf{Requirement Gathering:}
+    Identified the five plant species and 25 disease/healthy classes to support. Reviewed the PlantVillage dataset structure and existing literature on transfer learning for plant disease detection. Defined the API contract between frontend and backend.
+
+    \item \textbf{Design:}
+    Designed the three-tier system architecture (React frontend, FastAPI backend, TensorFlow model layer). Selected the technology stack. Created wireframes for the upload interface and result card. Defined Pydantic schemas for request and response models.
+
+    \item \textbf{Development (Coding):}
+    Implemented the model training pipeline (data augmentation $\rightarrow$ transfer learning with MobileNetV2 $\rightarrow$ fine-tuning). Built the FastAPI backend with model adapters, routing, security middleware, and rate limiting. Developed the React frontend with drag-and-drop upload, animated progress steps, prediction result card, and modal dialogs.
+
+    \item \textbf{Testing:}
+    Conducted unit tests for model service, config manager, and image validators using Pytest. Performed integration tests for API endpoints with FastAPI TestClient. Carried out system testing through the browser with real leaf images across all five plant species.
+
+    \item \textbf{Deployment:}
+    Backend deployed to Render and frontend deployed to Vercel. Environment variables for API keys, CORS origins, and model paths were configured through platform dashboards. \texttt{render.yaml} and \texttt{vercel.json} deployment configuration files were committed to the repository.
+
+    \item \textbf{Maintenance:}
+    Performance monitoring via Prometheus metrics endpoint. Model upgraded from V1 to V2 with improved out-of-distribution handling and real-world augmented training data. Issues logged and resolved iteratively.
+\end{enumerate}
+
+\section{Team Members, Roles \& Responsibilities}
+\begin{table}[H]
+\begin{center}
+ \begin{tabular}{| m{4cm} | m{2.5cm} | m{2.5cm}| p{5cm}| }
+\hline
+\multicolumn{2}{|l|}{MEMBER 1: Satveer Gurjar (22ESKCS199)}&
+\multicolumn{2}{|l|}{NAME OF MODULE: Backend, Integration \& Frontend}\\
+\hline
+NAME OF FUNCTIONALITY & SOFT DEADLINE DATE & HARD DEADLINE DATE & \raggedright\arraybackslash DETAILS OF FUNCTIONALITY \\
+\hline
+FastAPI backend setup & Week 2 & Week 3 & Implement POST /predict and GET /health endpoints, model adapters, routing \\[0.3cm]
+\hline
+Security middleware \& rate limiting & Week 3 & Week 4 & Add CORS headers, rate limiting (100 req/min), input validation, and error handling \\[0.3cm]
+\hline
+Frontend React development & Week 4 & Week 5 & Build drag-and-drop upload component, image preview panel, and prediction result card \\[0.3cm]
+\hline
+API integration layer & Week 5 & Week 6 & Connect frontend to backend using Axios and React Query; handle loading and error states \\[0.3cm]
+\hline
+Modal dialogs \& navigation & Week 6 & Week 7 & Implement OOD warning modals, About page, and responsive navigation bar \\[0.3cm]
+\hline
+Deployment & Week 7 & Week 8 & Deploy backend to Render and frontend to Vercel; configure render.yaml and environment \\[0.3cm]
+\hline
+\end{tabular}
+\caption{Member-1 Roles and Responsibilities}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\begin{center}
+ \begin{tabular}{| m{4cm} | m{2.5cm} | m{2.5cm}| p{5cm}| }
+\hline
+\multicolumn{2}{|l|}{MEMBER 2: Satvik Vaishnav (22ESKCS800)}&
+\multicolumn{2}{|l|}{NAME OF MODULE: ML / Model Training}\\
+\hline
+NAME OF FUNCTIONALITY & SOFT DEADLINE DATE & HARD DEADLINE DATE & DETAILS OF FUNCTIONALITY \\
+\hline
+Dataset collection \& preprocessing & Week 2 & Week 3 & Download PlantVillage dataset, organise class folders, verify labels, remove corrupted images \\[0.3cm]
+\hline
+Data augmentation pipeline & Week 3 & Week 4 & Implement rotation, flip, brightness, zoom augmentation using ImageDataGenerator \\[0.3cm]
+\hline
+Transfer learning (MobileNetV2) & Week 4 & Week 5 & Fine-tune MobileNetV2 on plant dataset; freeze base layers, train classifier head \\[0.3cm]
+\hline
+Model evaluation & Week 5 & Week 6 & Compute accuracy, precision, recall, F1 on validation set; generate confusion matrix \\[0.3cm]
+\hline
+Temperature calibration & Week 6 & Week 7 & Calibrate temperature scaling constant T=2.0 to improve confidence reliability \\[0.3cm]
+\hline
+Model optimisation \& export & Week 7 & Week 8 & Optimise model size, export weights as best\_model.h5 for backend integration \\[0.3cm]
+\hline
+\end{tabular}
+\caption{Member-2 Roles and Responsibilities}
+\end{center}
+\end{table}
+
+\begin{table}[H]
+\begin{center}
+ \begin{tabular}{| m{4cm} | m{2.5cm} | m{2.5cm}| p{5cm}| }
+\hline
+\multicolumn{2}{|l|}{MEMBER 3: Vikas (22ESKCS837)}&
+\multicolumn{2}{|l|}{NAME OF MODULE: Database}\\
+\hline
+NAME OF FUNCTIONALITY & SOFT DEADLINE DATE & HARD DEADLINE DATE & DETAILS OF FUNCTIONALITY \\
+\hline
+Database schema design & Week 2 & Week 3 & Design schema for prediction history, user logs, and disease metadata tables \\[0.3cm]
+\hline
+Prediction history storage & Week 3 & Week 5 & Implement storage of prediction results (image hash, disease label, confidence, timestamp) \\[0.3cm]
+\hline
+Data migration utilities & Week 4 & Week 5 & Write scripts to initialise, seed, and migrate the database across environments \\[0.3cm]
+\hline
+Query optimisation & Week 5 & Week 6 & Index frequently queried fields; optimise history retrieval and filter queries \\[0.3cm]
+\hline
+Data backup \& recovery & Week 6 & Week 7 & Set up automated database backups and test restore procedures \\[0.3cm]
+\hline
+Performance monitoring & Week 7 & Week 8 & Monitor database query times; configure logging for slow queries and errors \\[0.3cm]
+\hline
+\end{tabular}
+\caption{Member-3 Roles and Responsibilities}
+\end{center}
+\end{table}

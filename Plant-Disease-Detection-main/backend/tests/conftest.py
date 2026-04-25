@@ -38,19 +38,8 @@ def client():
 @pytest.fixture(scope="session")
 def test_settings():
     """Override settings for testing."""
-    from app.core.config import Settings
-    
-    return Settings(
-        model_path="tests/fixtures/test_model.h5",
-        model_json_path="tests/fixtures/test_model.json",
-        model_labels_path="tests/fixtures/test_labels.json",
-        model_type="tensorflow",
-        max_image_size_bytes=1024*1024,  # 1MB for testing
-        rate_limit_requests=100,  # Higher limit for testing
-        debug=True,
-        cors_origins=["http://localhost:3000"],
-        rate_limit="100/minute"
-    )
+    from app.config import settings
+    return settings
 
 
 @pytest.fixture

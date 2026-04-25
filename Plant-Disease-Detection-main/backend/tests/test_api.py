@@ -83,12 +83,38 @@ class TestPredictionEndpoints:
             mock.is_healthy.return_value = True
             mock.predict.return_value = {
                 "predictions": [
-                    {"label": "Apple___Healthy", "confidence": 0.95},
-                    {"label": "Apple___Scab", "confidence": 0.05}
+                    {
+                        "label": "Apple___healthy",
+                        "confidence": 0.95,
+                        "class_name": "Apple Healthy",
+                        "plant": "Apple",
+                        "disease": "Healthy",
+                        "severity": "none",
+                        "severity_level": 0,
+                        "severity_color": "green",
+                        "treatment": {"chemical": "None", "cultural": "None", "preventive": "Monitor"},
+                    }
                 ],
-                "treatment": "Continue current care regimen.",
-                "model_version": "TestModel",
-                "inference_ms": 100
+                "top_prediction": {
+                    "label": "Apple___healthy",
+                    "confidence": 0.95,
+                    "class_name": "Apple Healthy",
+                    "plant": "Apple",
+                    "disease": "Healthy",
+                    "severity": "none",
+                    "severity_level": 0,
+                    "severity_color": "green",
+                    "treatment": {"chemical": "None", "cultural": "None", "preventive": "Monitor"},
+                },
+                "confidence_level": "high",
+                "model_info": {"name": "TestModel", "version": "1.0.0", "framework": "tensorflow"},
+                "inference_ms": 100,
+                "timestamp": "2024-01-01T00:00:00",
+                "unsupported_plant": False,
+                "is_ood": False,
+                "prediction_entropy": 0.1,
+                "uncertainty_detected": False,
+                "max_confidence": 0.95,
             }
             
             response = client.post(
@@ -98,18 +124,20 @@ class TestPredictionEndpoints:
             
             assert response.status_code == 200
             data = response.json()
-            assert len(data["predictions"]) == 2
-            assert data["predictions"][0]["label"] == "Apple___Healthy"
+            assert len(data["predictions"]) == 1
+            assert data["predictions"][0]["label"] == "Apple___healthy"
             assert data["inference_ms"] == 100
     
     def test_predict_invalid_file_type(self, client):
         """Test prediction with invalid file type."""
         fake_file = io.BytesIO(b"not an image")
         
-        response = client.post(
-            "/api/predict",
-            files={"image": ("test.txt", fake_file, "text/plain")}
-        )
+        with patch('app.routers.predict.model_service') as mock:
+            mock.is_healthy.return_value = True
+            response = client.post(
+                "/api/predict",
+                files={"image": ("test.txt", fake_file, "text/plain")}
+            )
         
         assert response.status_code == 400
         assert "Invalid file type" in response.json()["detail"]
@@ -118,10 +146,12 @@ class TestPredictionEndpoints:
         """Test prediction with empty file."""
         empty_file = io.BytesIO(b"")
         
-        response = client.post(
-            "/api/predict",
-            files={"image": ("test.jpg", empty_file, "image/jpeg")}
-        )
+        with patch('app.routers.predict.model_service') as mock:
+            mock.is_healthy.return_value = True
+            response = client.post(
+                "/api/predict",
+                files={"image": ("test.jpg", empty_file, "image/jpeg")}
+            )
         
         assert response.status_code == 400
         assert "Empty file" in response.json()["detail"]

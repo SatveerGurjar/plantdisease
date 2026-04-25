@@ -25,7 +25,7 @@ class BaseModelAdapter(ABC):
         self.labels_path = labels_path
         self.model = None
         self.labels = []
-        self.input_shape = (128, 128, 3)  # Default shape
+        self.input_shape = (224, 224, 3)  # MobileNetV2 input size
         
         # Import config manager here to avoid circular imports
         try:

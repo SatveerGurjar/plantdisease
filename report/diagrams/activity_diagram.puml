@@ -1,0 +1,97 @@
+@startuml Activity_Diagram
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam activity {
+  BackgroundColor #D5E8D4
+  BorderColor #82B366
+  ArrowColor #333333
+  DiamondBackgroundColor #FFE6CC
+  DiamondBorderColor #D79B00
+  StartColor #333333
+  EndColor #333333
+}
+skinparam shadowing false
+skinparam roundcorner 10
+
+title Plant Disease Detection System — Activity Diagram
+
+|User / Browser|
+start
+
+:Open Web Application;
+:Select or Drag & Drop Plant Image;
+:Click "Detect Disease" Button;
+
+|Frontend (React)|
+:Validate File Type & Size (client-side);
+if (Valid file?) then (No)
+  :Display Error Message;
+  stop
+else (Yes)
+  :Send POST /api/predict\n(multipart/form-data);
+endif
+
+|Backend (FastAPI)|
+:Receive HTTP Request;
+:Apply Rate-Limit Check;
+if (Rate limit exceeded?) then (Yes)
+  :Return 429 Too Many Requests;
+  stop
+else (No)
+  :Validate API Key (if configured);
+  if (Authorized?) then (No)
+    :Return 401 Unauthorized;
+    stop
+  else (Yes)
+  endif
+endif
+
+:Validate Image (MIME type, size);
+if (Valid image?) then (No)
+  :Return 400 Bad Request;
+  stop
+else (Yes)
+  :Read Image Bytes;
+endif
+
+|Model Service|
+:Pre-process Image\n(Resize → 224×224, Normalize pixels);
+:Run Forward Pass through\nMobileNetV2 Neural Network;
+:Apply Temperature Scaling (T=2.0)\nto soften confidence distribution;
+:Compute Softmax Probabilities;
+:Calculate Prediction Entropy;
+
+if (Entropy > OOD Threshold 1.8?) then (Yes)
+  :Tag as Out-of-Distribution (OOD)\n/ Unsupported Plant;
+else (No)
+endif
+
+:Select Top-K Predictions;
+if (Top confidence < 0.55?) then (Yes)
+  :Mark as Uncertain Diagnosis;
+else (No)
+endif
+
+:Fetch Disease Config\n(symptoms, causes, treatment, severity);
+
+|Backend (FastAPI)|
+:Build PredictionResponse JSON\n(predictions, severity, treatment,\nmodel_info, inference_ms);
+:Log Security Audit Event;
+:Return HTTP 200 with JSON Response;
+
+|Frontend (React)|
+:Parse JSON Response;
+:Display Disease Name & Confidence Bar;
+:Display Severity Indicator (color-coded);
+:Display Treatment Recommendations\n(Chemical / Cultural / Preventive);
+:Display Symptoms & Causes;
+
+|User / Browser|
+:Review Results;
+if (Upload another image?) then (Yes)
+  :Select New Image;
+  note right: Loop back to upload
+else (No)
+  stop
+endif
+@enduml

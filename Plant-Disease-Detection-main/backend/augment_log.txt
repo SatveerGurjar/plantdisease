@@ -1,0 +1,88 @@
+nohup: ignoring input
+
+🌿 Sparse Class Augmentation
+======================================================================
+  Target per class : 200
+  Realworld dir    : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+
+  ✅ Apple___Apple_scab                                     : 238 images (skipping)
+  🔧 Apple___Black_rot                                      :   29 → 200 (need 171, 6x per source)
+/home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/augment_sparse_classes.py:104: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+     → Generated 171 augmented images
+  ✅ Apple___Cedar_apple_rust                               : 793 images (skipping)
+  ✅ Apple___healthy                                        : 766 images (skipping)
+  🔧 Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot     :    4 → 200 (need 196, 20x per source)
+     → Generated 80 augmented images
+  🔧 Corn_(maize)___Common_rust_                            :   13 → 200 (need 187, 15x per source)
+     → Generated 187 augmented images
+  🔧 Corn_(maize)___Northern_Leaf_Blight                    :    6 → 200 (need 194, 20x per source)
+     → Generated 120 augmented images
+  ✅ Corn_(maize)___healthy                                 : 800 images (skipping)
+  🔧 Grape___Black_rot                                      :  146 → 200 (need 54, 1x per source)
+     → Generated 54 augmented images
+  🔧 Grape___Esca_(Black_Measles)                           :    1 → 200 (need 199, 20x per source)
+     → Generated 20 augmented images
+  🔧 Grape___Leaf_blight_(Isariopsis_Leaf_Spot)             :    5 → 200 (need 195, 20x per source)
+     → Generated 100 augmented images
+  ✅ Grape___healthy                                        : 725 images (skipping)
+  🔧 Potato___Early_blight                                  :    6 → 200 (need 194, 20x per source)
+     → Generated 120 augmented images
+  🔧 Potato___Late_blight                                   :   43 → 200 (need 157, 4x per source)
+     → Generated 157 augmented images
+  🔧 Potato___healthy                                       :    1 → 200 (need 199, 20x per source)
+     → Generated 20 augmented images
+  🔧 Tomato___Bacterial_spot                                :    1 → 200 (need 199, 20x per source)
+     → Generated 20 augmented images
+  🔧 Tomato___Early_blight                                  :    2 → 200 (need 198, 20x per source)
+     → Generated 40 augmented images
+  🔧 Tomato___Late_blight                                   :    1 → 200 (need 199, 20x per source)
+     → Generated 20 augmented images
+  ❌ Tomato___Leaf_Mold                                     : no source images to augment!
+  🔧 Tomato___Septoria_leaf_spot                            :    3 → 200 (need 197, 20x per source)
+     → Generated 60 augmented images
+  🔧 Tomato___Spider_mites Two-spotted_spider_mite          :    2 → 200 (need 198, 20x per source)
+     → Generated 40 augmented images
+  🔧 Tomato___Target_Spot                                   :    2 → 200 (need 198, 20x per source)
+     → Generated 40 augmented images
+  🔧 Tomato___Tomato_Yellow_Leaf_Curl_Virus                 :    3 → 200 (need 197, 20x per source)
+     → Generated 60 augmented images
+  🔧 Tomato___Tomato_mosaic_virus                           :    8 → 200 (need 192, 20x per source)
+     → Generated 160 augmented images
+  🔧 Tomato___healthy                                       :    1 → 200 (need 199, 20x per source)
+     → Generated 20 augmented images
+
+  Total generated: 1489 images
+
+======================================================================
+  CURRENT REALWORLD COUNTS AFTER AUGMENTATION
+======================================================================
+  ✅   238  ███████████                               Apple___Apple_scab
+  ✅   200  ██████████                                Apple___Black_rot
+  ✅   793  ███████████████████████████████████████   Apple___Cedar_apple_rust
+  ✅   766  ██████████████████████████████████████    Apple___healthy
+  ⚠️     84  ████                                      Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  ✅   200  ██████████                                Corn_(maize)___Common_rust_
+  ⚠️    126  ██████                                    Corn_(maize)___Northern_Leaf_Blight
+  ✅   800  ████████████████████████████████████████  Corn_(maize)___healthy
+  ✅   200  ██████████                                Grape___Black_rot
+  ❌    21  █                                         Grape___Esca_(Black_Measles)
+  ⚠️    105  █████                                     Grape___Leaf_blight_(Isariopsis_Leaf_Spot)
+  ✅   725  ████████████████████████████████████      Grape___healthy
+  ⚠️    126  ██████                                    Potato___Early_blight
+  ✅   200  ██████████                                Potato___Late_blight
+  ❌    21  █                                         Potato___healthy
+  ❌    21  █                                         Tomato___Bacterial_spot
+  ❌    42  ██                                        Tomato___Early_blight
+  ❌    21  █                                         Tomato___Late_blight
+  ❌     0                                            Tomato___Leaf_Mold
+  ⚠️     63  ███                                       Tomato___Septoria_leaf_spot
+  ❌    42  ██                                        Tomato___Spider_mites Two-spotted_spider_mite
+  ❌    42  ██                                        Tomato___Target_Spot
+  ⚠️     63  ███                                       Tomato___Tomato_Yellow_Leaf_Curl_Virus
+  ⚠️    168  ████████                                  Tomato___Tomato_mosaic_virus
+  ❌    21  █                                         Tomato___healthy
+
+  TOTAL: 5088 real-world images
+
+✅ Done! Now retrain with: python train_combined.py --skip-download

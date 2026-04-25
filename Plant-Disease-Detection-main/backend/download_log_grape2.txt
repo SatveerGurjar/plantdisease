@@ -1,0 +1,67 @@
+nohup: ignoring input
+
+======================================================================
+  MULTI-SOURCE REAL-WORLD DATASET DOWNLOADER
+  Sources: iNaturalist + GBIF + Flickr (CC-licensed)
+  Target : 300 real-world images per class
+  Output : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Grape___Black_rot
+  Lab images    :  1179
+  Real-world    :   200  (in Grape___Black_rot/)
+  Need to fetch :   100
+
+  [iNaturalist] fetching up to 100 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 100 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 100 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Grape___Black_rot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Grape___Esca_(Black_Measles)
+  Lab images    :  1382
+  Real-world    :    51  (in Grape___Esca_(Black_Measles)/)
+  Need to fetch :   249
+
+  [iNaturalist] fetching up to 249 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 249 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Grape___Esca_(Black_Measles): 0
+
+──────────────────────────────────────────────────────────────────────
+  Grape___Leaf_blight_(Isariopsis_Leaf_Spot)
+  Lab images    :   423
+  Real-world    :   105  (in Grape___Leaf_blight_(Isariopsis_Leaf_Spot)/)
+  Need to fetch :   195
+
+  [iNaturalist] fetching up to 195 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 195 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Grape___Leaf_blight_(Isariopsis_Leaf_Spot): 0
+
+──────────────────────────────────────────────────────────────────────
+  Grape___healthy
+  Lab images    :  1067
+  Real-world    :   725  (in Grape___healthy/)
+  Need to fetch :     0
+  → Already at target. Skipping.
+
+======================================================================
+  DONE — 0 images downloaded across all classes
+  Real-world data saved to: /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+  Next step: retrain with --realworld-dir plant_data/realworld
+======================================================================
+

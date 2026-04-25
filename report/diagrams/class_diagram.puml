@@ -1,0 +1,159 @@
+@startuml Class_Diagram
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam class {
+  BackgroundColor #D5E8D4
+  BorderColor #82B366
+  ArrowColor #333333
+  HeaderBackgroundColor #82B366
+  HeaderFontColor #FFFFFF
+}
+skinparam shadowing false
+skinparam roundcorner 8
+
+title Plant Disease Detection System — Class Diagram
+
+' ---- Pydantic models ----
+class TreatmentInfo {
+  + chemical : str
+  + cultural : str
+  + preventive : str
+}
+
+class PredictionResult {
+  + label : str
+  + confidence : float
+  + class_name : str
+  + plant : str
+  + disease : str
+  + severity : str
+  + severity_level : int
+  + severity_color : str
+  + treatment : TreatmentInfo
+  + symptoms : List[str]
+  + causes : str
+  + urgency : str
+  + economic_impact : str
+}
+
+class PredictionResponse {
+  + predictions : List[PredictionResult]
+  + top_prediction : PredictionResult
+  + confidence_level : str
+  + model_info : Dict
+  + inference_ms : int
+  + timestamp : str
+  + unsupported_plant : bool
+  + is_ood : bool
+  + prediction_entropy : float
+  + scene_warning : bool
+  + uncertainty_detected : bool
+}
+
+class HealthResponse {
+  + status : str
+  + model : str
+  + timestamp : str
+  + model_loaded : bool
+  + total_classes : int
+}
+
+' ---- Adapters ----
+abstract class BaseAdapter {
+  # model_path : str
+  # labels_path : str
+  # class_names : List[str]
+  + {abstract} load_model() : void
+  + {abstract} predict(image_tensor) : np.ndarray
+  + get_model_info() : Dict
+  + load_labels() : void
+}
+
+class TensorFlowAdapter {
+  - model : tf.keras.Model
+  - model_json_path : str
+  + load_model() : void
+  + predict(image_tensor) : np.ndarray
+  + preprocess_image(image_bytes) : np.ndarray
+}
+
+class PyTorchAdapter {
+  - model : torch.nn.Module
+  - device : str
+  + load_model() : void
+  + predict(image_tensor) : np.ndarray
+  + preprocess_image(image_bytes) : np.ndarray
+}
+
+class ONNXAdapter {
+  - session : ort.InferenceSession
+  + load_model() : void
+  + predict(image_tensor) : np.ndarray
+  + preprocess_image(image_bytes) : np.ndarray
+}
+
+' ---- Model Service ----
+class ModelService {
+  + TEMPERATURE : float = 2.0
+  + OOD_ENTROPY_THRESHOLD : float = 1.8
+  + CONFIDENCE_UNSUPPORTED : float = 0.55
+  + CONFIDENCE_UNCERTAIN : float = 0.15
+  - adapter : BaseAdapter
+  - model_loaded : bool
+  - model_info : Dict
+  - config : ConfigManager
+  + load_model() : void
+  + predict(image_bytes : bytes) : Dict
+  + is_healthy() : bool
+  + get_model_info() : Dict
+  - _apply_temperature_scaling(logits) : np.ndarray
+  - _compute_entropy(probs) : float
+  - _build_prediction_result(class_id, prob) : PredictionResult
+}
+
+' ---- Config Manager ----
+class ConfigManager {
+  - disease_classes : Dict
+  - severity_map : Dict
+  + get_class_names() : List[str]
+  + get_treatment(class_id : str) : TreatmentInfo
+  + get_severity_for_class(class_id : str) : Dict
+  + get_disease_info(class_id : str) : Dict
+}
+
+' ---- Security ----
+class SecurityAuditLogger {
+  - log_file : str
+  + log_event(event_type : str, details : Dict) : Coroutine
+}
+
+class ResponseCache {
+  - cache : Dict
+  - ttl_seconds : int
+  + get(key : str) : Optional[Dict]
+  + set(key : str, value : Dict) : void
+  + clear() : void
+}
+
+class SecurityHeadersMiddleware {
+  + dispatch(request, call_next) : Response
+}
+
+class RateLimitingMiddleware {
+  - requests_per_minute : int
+  - burst_limit : int
+  - window_size : int
+  + dispatch(request, call_next) : Response
+}
+
+' ---- Relationships ----
+PredictionResult "1" *-- "1" TreatmentInfo
+PredictionResponse "1" *-- "0..*" PredictionResult
+ModelService "1" --> "1" BaseAdapter
+ModelService "1" --> "1" ConfigManager
+BaseAdapter <|-- TensorFlowAdapter
+BaseAdapter <|-- PyTorchAdapter
+BaseAdapter <|-- ONNXAdapter
+ModelService ..> PredictionResult : creates
+ModelService ..> PredictionResponse : returns
+@enduml

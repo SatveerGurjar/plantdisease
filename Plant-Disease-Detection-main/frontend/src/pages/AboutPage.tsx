@@ -63,9 +63,9 @@ const STACK = [
 ];
 
 const TEAM = [
-  { name: "Satveer Gurjar",  role: "Full-Stack & ML Lead", initials: "SG" },
-  { name: "Satvik",         role: "Backend & API", initials: "SA" },
-  { name: "Vikas",          role: "Frontend & UX", initials: "VI" },
+  { name: "Satveer Gurjar",  role: "Full-Stack & Backend & API & Frontend & Testing", initials: "SG" },
+  { name: "Satvik",         role: "ML Lead", initials: "SA" },
+  { name: "Vikas",          role: "UX", initials: "VI" },
 ];
 
 export function AboutPage() {

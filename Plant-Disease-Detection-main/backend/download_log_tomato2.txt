@@ -1,0 +1,480 @@
+nohup: ignoring input
+
+======================================================================
+  MULTI-SOURCE REAL-WORLD DATASET DOWNLOADER
+  Sources: iNaturalist + GBIF + Flickr (CC-licensed)
+  Target : 300 real-world images per class
+  Output : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Bacterial_spot
+  Lab images    :  2095
+  Real-world    :   100  (in Tomato___Bacterial_spot/)
+  Need to fetch :   200
+
+  [iNaturalist] fetching up to 200 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 200 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Bacterial_spot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Early_blight
+  Lab images    :   991
+  Real-world    :    80  (in Tomato___Early_blight/)
+  Need to fetch :   220
+
+  [iNaturalist] fetching up to 220 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 220 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Early_blight: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Late_blight
+  Lab images    :  1567
+  Real-world    :    87  (in Tomato___Late_blight/)
+  Need to fetch :   213
+
+  [iNaturalist] fetching up to 213 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 213 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 213 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Late_blight: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Leaf_Mold
+  Lab images    :  1895
+  Real-world    :     3  (in Tomato___Leaf_Mold/)
+  Need to fetch :   297
+
+  [iNaturalist] fetching up to 297 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 297 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Leaf_Mold: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Septoria_leaf_spot
+  Lab images    :   949
+  Real-world    :    65  (in Tomato___Septoria_leaf_spot/)
+  Need to fetch :   235
+
+  [iNaturalist] fetching up to 235 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 235 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 235 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Septoria_leaf_spot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Spider_mites Two-spotted_spider_mite
+  Lab images    :  1760
+  Real-world    :   197  (in Tomato___Spider_mites Two-spotted_spider_mite/)
+  Need to fetch :   103
+
+  [iNaturalist] fetching up to 103 images …
+    [iNat]   1  inat_952e9125c669.jpg
+    [iNat]   2  inat_eafb25c42edf.jpg
+    [iNat]   3  inat_d01490593ed2.jpg
+    [iNat]   4  inat_3f592fff5e37.jpg
+    [iNat]   5  inat_1bbba04631df.jpg
+    [iNat]   6  inat_11c28521f963.jpg
+    [iNat]   7  inat_c0cb05f811b7.jpg
+    [iNat]   8  inat_049d20612152.jpg
+    [iNat]   9  inat_58f61164626c.jpg
+    [iNat]  10  inat_16210df0ae46.jpg
+    [iNat]  11  inat_8823e161fbb3.jpg
+    [iNat]  12  inat_c2e5c4fd82c4.jpg
+    [iNat]  13  inat_810a982c1de4.jpg
+    [iNat]  14  inat_2c3b2c8405f0.jpg
+    [iNat]  15  inat_02b011b9ae93.jpg
+    [iNat]  16  inat_d3784e1ea7bd.jpg
+    [iNat]  17  inat_7dfec13cc358.jpg
+    [iNat]  18  inat_a7def64d0c56.jpg
+    [iNat]  19  inat_ca8886da4c58.jpg
+    [iNat]  20  inat_a3832c3c7bea.jpg
+    [iNat]  21  inat_cf8b86fd84b3.jpg
+    [iNat]  22  inat_75f790b300bc.jpg
+    [iNat]  23  inat_bb168d68e2ec.jpg
+    [iNat]  24  inat_1ac6cc4ac720.jpg
+    [iNat]  25  inat_06f1bf77062a.jpg
+    [iNat]  26  inat_8f101f7d669e.jpg
+    [iNat]  27  inat_00db0d3d4758.jpg
+    [iNat]  28  inat_1a71a78dc8c5.jpg
+    [iNat]  29  inat_1691dad08770.jpg
+    [iNat]  30  inat_2ecb808b0103.jpg
+    [iNat]  31  inat_20bb521b738b.jpg
+    [iNat]  32  inat_5bbae947e5c3.jpg
+    [iNat]  33  inat_ec5cf4ed9f2c.jpg
+    [iNat]  34  inat_5b6cb6b56d98.jpg
+    [iNat]  35  inat_7fd3c21f83e1.jpg
+    [iNat]  36  inat_506273df15b1.jpg
+    [iNat]  37  inat_098da3b2f2bc.jpg
+    [iNat]  38  inat_55246ff94e66.jpg
+    [iNat]  39  inat_506df8d46b34.jpg
+    [iNat]  40  inat_b94e85089de0.jpg
+    [iNat]  41  inat_82abbb01a4aa.jpg
+    [iNat]  42  inat_174ba3eb6f72.jpg
+    [iNat]  43  inat_43f40c54fd7e.jpg
+    [iNat]  44  inat_a7d07d647971.jpg
+    [iNat]  45  inat_d470040602cc.jpg
+    [iNat]  46  inat_98a2515865ce.jpg
+    [iNat]  47  inat_740f112c00e0.jpg
+    [iNat]  48  inat_5f5864f09cf1.jpg
+    [iNat]  49  inat_da3a487b3cd5.jpg
+    [iNat]  50  inat_6186d84d60ba.jpg
+    [iNat]  51  inat_f97b3e6a737a.jpg
+    [iNat]  52  inat_3928d13f3c5e.jpg
+    [iNat]  53  inat_df52c79db5bd.jpg
+    [iNat]  54  inat_413c0e7c819d.jpg
+    [iNat]  55  inat_88555f008230.jpg
+    [iNat]  56  inat_84578908d811.jpg
+    [iNat]  57  inat_7d421e3749cd.jpg
+    [iNat]  58  inat_b2f68fa3a6f1.jpg
+    [iNat]  59  inat_7acae9fb8d75.jpg
+    [iNat]  60  inat_249cfa2e6516.jpg
+    [iNat]  61  inat_bdd45b772689.jpg
+    [iNat]  62  inat_c17ee63c4c76.jpg
+    [iNat]  63  inat_8645ca0671b2.jpg
+    [iNat]  64  inat_0374128b67a0.jpg
+    [iNat]  65  inat_152378fd5f1a.jpg
+    [iNat]  66  inat_afabf9d92da6.jpg
+    [iNat]  67  inat_548bf83825ae.jpg
+    [iNat]  68  inat_6e715733d0a1.jpg
+    [iNat]  69  inat_296eb68f1602.jpg
+    [iNat]  70  inat_7c7624a38463.jpg
+    [iNat]  71  inat_9678727eb57a.jpg
+    [iNat]  72  inat_4e6811babfa5.jpg
+    [iNat]  73  inat_229a24c122c7.jpg
+    [iNat]  74  inat_167807e0ddae.jpg
+    [iNat]  75  inat_43fb3e6d73e0.jpg
+    [iNat]  76  inat_8f99170778be.jpg
+    [iNat]  77  inat_c22c0f4e294b.jpg
+    [iNat]  78  inat_58a86bcb7eb1.jpg
+    [iNat]  79  inat_af8b61cf3451.jpg
+    [iNat]  80  inat_621dcc4dc281.jpg
+    [iNat]  81  inat_202ef0ee6bd8.jpg
+  [iNaturalist] got 81 images
+
+  [GBIF] fetching up to 22 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 22 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Spider_mites Two-spotted_spider_mite: 81
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Target_Spot
+  Lab images    :  1673
+  Real-world    :    80  (in Tomato___Target_Spot/)
+  Need to fetch :   220
+
+  [iNaturalist] fetching up to 220 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 220 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 220 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Target_Spot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus
+  Lab images    :  1395
+  Real-world    :    63  (in Tomato___Tomato_Yellow_Leaf_Curl_Virus/)
+  Need to fetch :   237
+
+  [iNaturalist] fetching up to 237 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 237 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Tomato_Yellow_Leaf_Curl_Virus: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___Tomato_mosaic_virus
+  Lab images    :   373
+  Real-world    :   168  (in Tomato___Tomato_mosaic_virus/)
+  Need to fetch :   132
+
+  [iNaturalist] fetching up to 132 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 132 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___Tomato_mosaic_virus: 0
+
+──────────────────────────────────────────────────────────────────────
+  Tomato___healthy
+  Lab images    :  5319
+  Real-world    :    51  (in Tomato___healthy/)
+  Need to fetch :   249
+
+  [iNaturalist] fetching up to 249 images …
+    [iNat]   1  inat_33b70a2d815d.jpg
+    [iNat]   2  inat_2315c94b5e65.jpg
+    [iNat]   3  inat_91980b585988.jpg
+    [iNat]   4  inat_d790976e5b47.jpg
+    [iNat]   5  inat_a1fc8b981c1b.jpg
+    [iNat]   6  inat_742371c79bf0.jpg
+    [iNat]   7  inat_d964c2c6214c.jpg
+    [iNat]   8  inat_d6fab9c33cd9.jpg
+    [iNat]   9  inat_3b36f53a9324.jpg
+    [iNat]  10  inat_fa867c8b696e.jpg
+    [iNat]  11  inat_aeb54ec78b35.jpg
+    [iNat]  12  inat_0ed13cad91b9.jpg
+    [iNat]  13  inat_7869963d94ae.jpg
+    [iNat]  14  inat_7211d66968c3.jpg
+    [iNat]  15  inat_34dfa34a15cc.jpg
+    [iNat]  16  inat_811a9dfa3695.jpg
+    [iNat]  17  inat_080d9862295e.jpg
+    [iNat]  18  inat_876074d47d1b.jpg
+    [iNat]  19  inat_3366541d120a.jpg
+    [iNat]  20  inat_f3e0296878c7.jpg
+    [iNat]  21  inat_8866b14c82d1.jpg
+    [iNat]  22  inat_23052cd980b0.jpg
+    [iNat]  23  inat_9816ff2086bf.jpg
+    [iNat]  24  inat_0749a9ec83e4.jpg
+    [iNat]  25  inat_2b79df4bce76.jpg
+    [iNat]  26  inat_d6e597a6da20.jpg
+    [iNat]  27  inat_7e204157961a.jpg
+    [iNat]  28  inat_4b5698e38f4d.jpg
+    [iNat]  29  inat_6d1c44ee8977.jpg
+    [iNat]  30  inat_884850f33c5c.jpg
+    [iNat]  31  inat_10cd21860fd3.jpg
+    [iNat]  32  inat_9a47d4e19b70.jpg
+    [iNat]  33  inat_079ad0db1dc7.jpg
+    [iNat]  34  inat_e8513718d3a2.jpg
+    [iNat]  35  inat_eb887642c590.jpg
+    [iNat]  36  inat_4ecb2e224d68.jpg
+    [iNat]  37  inat_5b141a710bb7.jpg
+    [iNat]  38  inat_daeb8ecd8474.jpg
+    [iNat]  39  inat_702367bfd1a1.jpg
+    [iNat]  40  inat_1e6b08889547.jpg
+    [iNat]  41  inat_c011406c8f5f.jpg
+    [iNat]  42  inat_637830738dea.jpg
+    [iNat]  43  inat_94e25c9077d1.jpg
+    [iNat]  44  inat_44c49f11064c.jpg
+    [iNat]  45  inat_18beb689ba68.jpg
+    [iNat]  46  inat_68e30e501217.jpg
+    [iNat]  47  inat_d72d9f420f6f.jpg
+    [iNat]  48  inat_b817f4b425bf.jpg
+    [iNat]  49  inat_45bacf38214c.jpg
+    [iNat]  50  inat_edd8cc43b81d.jpg
+    [iNat]  51  inat_8873171c610b.jpg
+    [iNat]  52  inat_a3ccf1b320d6.jpg
+    [iNat]  53  inat_e863b136db37.jpg
+    [iNat]  54  inat_66ebf955aced.jpg
+    [iNat]  55  inat_e027bb9489e9.jpg
+    [iNat]  56  inat_6793eaa42984.jpg
+    [iNat]  57  inat_c597a9b03e52.jpg
+    [iNat]  58  inat_463f02947333.jpg
+    [iNat]  59  inat_4176c1f2f02a.jpg
+    [iNat]  60  inat_361e279cf2f9.jpg
+    [iNat]  61  inat_2d292898aec6.jpg
+    [iNat]  62  inat_6c173ff50d8e.jpg
+    [iNat]  63  inat_9895a8d9a8f7.jpg
+    [iNat]  64  inat_57aca80e9ddc.jpg
+    [iNat]  65  inat_cba2832dd8d2.jpg
+    [iNat]  66  inat_0577418803b6.jpg
+    [iNat]  67  inat_95765b19ebe7.jpg
+    [iNat]  68  inat_b72f75fa031e.jpg
+    [iNat]  69  inat_b56653b17e3b.jpg
+    [iNat]  70  inat_d5a6cb7fa2a0.jpg
+    [iNat]  71  inat_48dfab84c3d3.jpg
+    [iNat]  72  inat_36337589923c.jpg
+    [iNat]  73  inat_a4f6a8eb4f7f.jpg
+    [iNat]  74  inat_3f5f6483bda7.jpg
+    [iNat]  75  inat_4115cf8e1b83.jpg
+    [iNat]  76  inat_5ce679490678.jpg
+    [iNat]  77  inat_a45b5b3a43fa.jpg
+    [iNat]  78  inat_912425812e8e.jpg
+    [iNat]  79  inat_5baef874b139.jpg
+    [iNat]  80  inat_8f42b7ef1529.jpg
+    [iNat]  81  inat_bfe586f2ab8a.jpg
+    [iNat]  82  inat_ee508916c51f.jpg
+    [iNat]  83  inat_15067fc02e8d.jpg
+    [iNat]  84  inat_24e5367c70a1.jpg
+    [iNat]  85  inat_de396e46a8c0.jpg
+    [iNat]  86  inat_12890fe6d94b.jpg
+    [iNat]  87  inat_ab5036cc7ccc.jpg
+    [iNat]  88  inat_584eb3f9cd3f.jpg
+    [iNat]  89  inat_86cdd4a883a1.jpg
+    [iNat]  90  inat_e443f1f2dda7.jpg
+    [iNat]  91  inat_bdcd1fedaf9c.jpg
+    [iNat]  92  inat_f1d174b2a206.jpg
+    [iNat]  93  inat_c2c8586e7112.jpg
+    [iNat]  94  inat_d8db8ab4635c.jpg
+    [iNat]  95  inat_2e4bd738a967.jpg
+    [iNat]  96  inat_31e1f57ecd18.jpg
+    [iNat]  97  inat_18279d6467b1.jpg
+    [iNat]  98  inat_b0317c7059cb.jpg
+    [iNat]  99  inat_149f791af76f.jpg
+    [iNat] 100  inat_7138b4208987.jpg
+    [iNat] 101  inat_7e6342055b37.jpg
+    [iNat] 102  inat_e37add25fe74.jpg
+    [iNat] 103  inat_5013e0d2af74.jpg
+    [iNat] 104  inat_eab5a93d8769.jpg
+    [iNat] 105  inat_618752d37bf0.jpg
+    [iNat] 106  inat_dfdfd46dc386.jpg
+    [iNat] 107  inat_8d92a27c3862.jpg
+    [iNat] 108  inat_e0718467a9b3.jpg
+    [iNat] 109  inat_2b9fcd24a23c.jpg
+    [iNat] 110  inat_8688486e8287.jpg
+    [iNat] 111  inat_5fcdf62bc7a3.jpg
+    [iNat] 112  inat_6ed687af4c5a.jpg
+    [iNat] 113  inat_eddab4e1b5c5.jpg
+    [iNat] 114  inat_70339efc3c30.jpg
+    [iNat] 115  inat_bfbb945137a0.jpg
+    [iNat] 116  inat_9194fa18f90e.jpg
+    [iNat] 117  inat_28f59da3d07d.jpg
+    [iNat] 118  inat_4e715b27d1d8.jpg
+    [iNat] 119  inat_90f3e74fcf5d.jpg
+    [iNat] 120  inat_ebd24dafd641.jpg
+    [iNat] 121  inat_72b2b125df93.jpg
+    [iNat] 122  inat_25d147538c01.jpg
+    [iNat] 123  inat_adbf664fcf39.jpg
+    [iNat] 124  inat_a2c65b07bb48.jpg
+    [iNat] 125  inat_d13b2575794d.jpg
+    [iNat] 126  inat_cef60f65e72d.jpg
+    [iNat] 127  inat_73b5c1bfde15.jpg
+    [iNat] 128  inat_5683fd859e88.jpg
+    [iNat] 129  inat_05d2578fa6e9.jpg
+    [iNat] 130  inat_72e8b941f996.jpg
+    [iNat] 131  inat_34e8ca8b7214.jpg
+    [iNat] 132  inat_8d6dc097536c.jpg
+    [iNat] 133  inat_6f6239f380c6.jpg
+    [iNat] 134  inat_1b73bb672c79.jpg
+    [iNat] 135  inat_f23b836493eb.jpg
+    [iNat] 136  inat_91b21e17534f.jpg
+    [iNat] 137  inat_b831e5dd7f47.jpg
+    [iNat] 138  inat_1b12c0c6e38c.jpg
+    [iNat] 139  inat_6809247245df.jpg
+    [iNat] 140  inat_c239f1b36b59.jpg
+    [iNat] 141  inat_3bf2bb74878a.jpg
+    [iNat] 142  inat_3ea38c6d70c8.jpg
+    [iNat] 143  inat_f990e4c97abe.jpg
+    [iNat] 144  inat_a1e27d80198b.jpg
+    [iNat] 145  inat_d23d125cf5c1.jpg
+    [iNat] 146  inat_d1616d7cca6c.jpg
+    [iNat] 147  inat_fb67b833d633.jpg
+    [iNat] 148  inat_ac24c089841b.jpg
+    [iNat] 149  inat_4a05ee15acbf.jpg
+    [iNat] 150  inat_66d47af582f6.jpg
+    [iNat] 151  inat_3538c1f46bdd.jpg
+    [iNat] 152  inat_03ed67fbf62f.jpg
+    [iNat] 153  inat_d6f92a00b68c.jpg
+    [iNat] 154  inat_bec4790cc952.jpg
+    [iNat] 155  inat_7dae5677d49a.jpg
+    [iNat] 156  inat_b7116d162429.jpg
+    [iNat] 157  inat_d96b9ccfa422.jpg
+    [iNat] 158  inat_ec3f8bef51ba.jpg
+    [iNat] 159  inat_2d94b4834cd1.jpg
+    [iNat] 160  inat_ee8bac5cdfde.jpg
+    [iNat] 161  inat_37963a10ff70.jpg
+    [iNat] 162  inat_c865b25efec2.jpg
+    [iNat] 163  inat_6f05726bae47.jpg
+    [iNat] 164  inat_c30b7f7bda02.jpg
+    [iNat] 165  inat_45139e1c2689.jpg
+    [iNat] 166  inat_e149ce95deda.jpg
+    [iNat] 167  inat_80a4f64fdbd0.jpg
+    [iNat] 168  inat_f607c063b99f.jpg
+    [iNat] 169  inat_c033530dbea8.jpg
+    [iNat] 170  inat_9792e3cfec04.jpg
+    [iNat] 171  inat_c28d68e506db.jpg
+    [iNat] 172  inat_00fb3c5f171f.jpg
+    [iNat] 173  inat_b5022357aeea.jpg
+    [iNat] 174  inat_426e73100842.jpg
+    [iNat] 175  inat_0757b1932d04.jpg
+    [iNat] 176  inat_e74b0854cd50.jpg
+    [iNat] 177  inat_e0763fd6a35c.jpg
+    [iNat] 178  inat_2262d078414b.jpg
+    [iNat] 179  inat_9d35dfc40dc7.jpg
+    [iNat] 180  inat_3b7cbc9facb2.jpg
+    [iNat] 181  inat_af585d775c6e.jpg
+    [iNat] 182  inat_7e41214ff5c0.jpg
+    [iNat] 183  inat_cde70fc4b902.jpg
+    [iNat] 184  inat_950845c851d1.jpg
+    [iNat] 185  inat_794438b13162.jpg
+    [iNat] 186  inat_30740339c19d.jpg
+    [iNat] 187  inat_89aa087248f0.jpg
+    [iNat] 188  inat_362e15729ad6.jpg
+    [iNat] 189  inat_1547b07a65eb.jpg
+    [iNat] 190  inat_f46907df39e7.jpg
+    [iNat] 191  inat_81b85a748d7c.jpg
+    [iNat] 192  inat_990fcd660cd5.jpg
+    [iNat] 193  inat_0df8711be651.jpg
+    [iNat] 194  inat_08c368895c14.jpg
+    [iNat] 195  inat_c55a09a2e6c3.jpg
+    [iNat] 196  inat_99fd42e84667.jpg
+    [iNat] 197  inat_c54fe6733e2f.jpg
+    [iNat] 198  inat_25d346902f8f.jpg
+    [iNat] 199  inat_a6c5751bdf6e.jpg
+    [iNat] 200  inat_ad4049317d35.jpg
+    [iNat] 201  inat_0fea961f52b5.jpg
+    [iNat] 202  inat_2dc0dd7ee257.jpg
+    [iNat] 203  inat_0f3899a93b04.jpg
+    [iNat] 204  inat_710fa50b27f8.jpg
+    [iNat] 205  inat_6fcf3c4d2c99.jpg
+    [iNat] 206  inat_a8bd539b2027.jpg
+    [iNat] 207  inat_69b88036259d.jpg
+    [iNat] 208  inat_80ab85ad4ef4.jpg
+    [iNat] 209  inat_cdcbcf23a3a2.jpg
+    [iNat] 210  inat_273ecac514c4.jpg
+    [iNat] 211  inat_3a064e20ef1f.jpg
+    [iNat] 212  inat_173d2f77e6ac.jpg
+    [iNat] 213  inat_779d9378b34b.jpg
+    [iNat] 214  inat_a8ddc8548471.jpg
+    [iNat] 215  inat_4cc5fe49a216.jpg
+    [iNat] 216  inat_d45bcb189b65.jpg
+    [iNat] 217  inat_5b49429151c8.jpg
+    [iNat] 218  inat_917efb856ed6.jpg
+    [iNat] 219  inat_5b758c2ad24b.jpg
+    [iNat] 220  inat_b7723c13728d.jpg
+    [iNat] 221  inat_1ee0c0f99b13.jpg
+    [iNat] 222  inat_02d6e617fcc4.jpg
+    [iNat] 223  inat_fdd6ab878e84.jpg
+    [iNat] 224  inat_50362ec63c09.jpg
+    [iNat] 225  inat_731df38d9ec7.jpg
+    [iNat] 226  inat_b5c94d742e65.jpg
+    [iNat] 227  inat_2021750dc0dc.jpg
+    [iNat] 228  inat_9613be9c1aa1.jpg
+    [iNat] 229  inat_c816d94619d9.jpg
+  [iNaturalist] got 229 images
+
+  [GBIF] fetching up to 20 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 20 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Tomato___healthy: 229
+
+======================================================================
+  DONE — 310 images downloaded across all classes
+  Real-world data saved to: /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+  Next step: retrain with --realworld-dir plant_data/realworld
+======================================================================
+

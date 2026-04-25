@@ -1,0 +1,421 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1775036058.461430  498800 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1775036058.461719  498800 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+I0000 00:00:1775036058.506084  498800 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1775036059.638964  498800 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1775036059.639181  498800 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1775036062.284074  498800 cuda_executor.cc:1737] INTERNAL: CUDA Runtime error: Failed call to cudaGetRuntimeVersion: Error loading CUDA libraries. GPU will not be used.: Error loading CUDA libraries. GPU will not be used.
+W0000 00:00:1775036062.298656  498800 gpu_device.cc:2365] Cannot dlopen some GPU libraries. Please make sure the missing libraries mentioned above are installed properly if you would like to use GPU. Follow the guide at https://www.tensorflow.org/install/gpu for how to download and setup the required libraries for your platform.
+Skipping registering GPU devices...
+WARNING:absl:Compiled the loaded model, but the compiled metrics have yet to be built. `model.compile_metrics` will be empty until you train or evaluate the model.
+
+======================================================================
+  PLANT DISEASE MODEL — COMPREHENSIVE TEST SUITE
+======================================================================
+
+📦 Loading model...
+   Model loaded: best_model_combined.h5
+   Classes: 25
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 1: In-Domain Accuracy (lab images — should be high)
+──────────────────────────────────────────────────────────────────────
+  ❌ [IN-DOMAIN] Apple___Apple_scab  →  pred=Tomato___Leaf_Mold conf=56.2% ent=1.59
+  ❌ [IN-DOMAIN] Apple___Apple_scab  →  pred=Tomato___Leaf_Mold conf=61.9% ent=1.49
+  ❌ [IN-DOMAIN] Apple___Apple_scab  →  pred=Tomato___Leaf_Mold conf=64.5% ent=1.42
+  ❌ [IN-DOMAIN] Apple___Black_rot  →  pred=Corn_(maize)___Northern_Leaf_B conf=95.4% ent=0.28
+  ❌ [IN-DOMAIN] Apple___Black_rot  →  pred=Apple___healthy conf=99.6% ent=0.03
+  ❌ [IN-DOMAIN] Apple___Black_rot  →  pred=Apple___healthy conf=99.1% ent=0.06
+  ✅ [IN-DOMAIN] Apple___Cedar_apple_rust  →  pred=Apple___Cedar_apple_rust conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Apple___Cedar_apple_rust  →  pred=Apple___Cedar_apple_rust conf=99.0% ent=0.06
+  ✅ [IN-DOMAIN] Apple___Cedar_apple_rust  →  pred=Apple___Cedar_apple_rust conf=98.3% ent=0.09
+  ✅ [IN-DOMAIN] Apple___healthy  →  pred=Apple___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Apple___healthy  →  pred=Apple___healthy conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Apple___healthy  →  pred=Apple___healthy conf=99.7% ent=0.02
+  ✅ [IN-DOMAIN] Corn_(maize)___Cercospora_leaf_spot Gray  →  pred=Corn_(maize)___Cercospora_leaf conf=99.6% ent=0.02
+  ✅ [IN-DOMAIN] Corn_(maize)___Cercospora_leaf_spot Gray  →  pred=Corn_(maize)___Cercospora_leaf conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Corn_(maize)___Cercospora_leaf_spot Gray  →  pred=Corn_(maize)___Cercospora_leaf conf=99.8% ent=0.02
+  ✅ [IN-DOMAIN] Corn_(maize)___Common_rust_  →  pred=Corn_(maize)___Common_rust_ conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___Common_rust_  →  pred=Corn_(maize)___Common_rust_ conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___Common_rust_  →  pred=Corn_(maize)___Common_rust_ conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___Northern_Leaf_B conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___Northern_Leaf_B conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___Northern_Leaf_B conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___healthy  →  pred=Corn_(maize)___healthy conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Corn_(maize)___healthy  →  pred=Corn_(maize)___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Corn_(maize)___healthy  →  pred=Corn_(maize)___healthy conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Grape___Black_rot  →  pred=Grape___Black_rot conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Black_rot  →  pred=Grape___Black_rot conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Black_rot  →  pred=Grape___Black_rot conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Esca_(Black_Measles)  →  pred=Grape___Esca_(Black_Measles) conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Esca_(Black_Measles)  →  pred=Grape___Esca_(Black_Measles) conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Esca_(Black_Measles)  →  pred=Grape___Esca_(Black_Measles) conf=97.8% ent=0.11
+  ✅ [IN-DOMAIN] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Grape___Leaf_blight_(Isariopsi conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Grape___Leaf_blight_(Isariopsi conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Grape___Leaf_blight_(Isariopsi conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___healthy  →  pred=Grape___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___healthy  →  pred=Grape___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Grape___healthy  →  pred=Grape___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Potato___Early_blight  →  pred=Potato___Early_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Potato___Early_blight  →  pred=Potato___Early_blight conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Potato___Early_blight  →  pred=Potato___Early_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Potato___Late_blight  →  pred=Potato___Late_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Potato___Late_blight  →  pred=Potato___Late_blight conf=99.9% ent=0.00
+  ✅ [IN-DOMAIN] Potato___Late_blight  →  pred=Potato___Late_blight conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Potato___healthy  →  pred=Potato___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Potato___healthy  →  pred=Potato___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Potato___healthy  →  pred=Potato___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Bacterial_spot  →  pred=Tomato___Bacterial_spot conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Bacterial_spot  →  pred=Tomato___Bacterial_spot conf=99.3% ent=0.05
+  ✅ [IN-DOMAIN] Tomato___Bacterial_spot  →  pred=Tomato___Bacterial_spot conf=99.5% ent=0.04
+  ✅ [IN-DOMAIN] Tomato___Early_blight  →  pred=Tomato___Early_blight conf=99.7% ent=0.02
+  ✅ [IN-DOMAIN] Tomato___Early_blight  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Early_blight  →  pred=Tomato___Early_blight conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Tomato___Late_blight  →  pred=Tomato___Late_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Late_blight  →  pred=Tomato___Late_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Late_blight  →  pred=Tomato___Late_blight conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Leaf_Mold  →  pred=Tomato___Leaf_Mold conf=99.8% ent=0.02
+  ✅ [IN-DOMAIN] Tomato___Leaf_Mold  →  pred=Tomato___Leaf_Mold conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Leaf_Mold  →  pred=Tomato___Leaf_Mold conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Tomato___Septoria_leaf_spot  →  pred=Tomato___Septoria_leaf_spot conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Tomato___Septoria_leaf_spot  →  pred=Tomato___Septoria_leaf_spot conf=99.9% ent=0.01
+  ✅ [IN-DOMAIN] Tomato___Septoria_leaf_spot  →  pred=Tomato___Septoria_leaf_spot conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Spider_mites Two-spotted_spider  →  pred=Tomato___Spider_mites Two-spot conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Spider_mites Two-spotted_spider  →  pred=Tomato___Spider_mites Two-spot conf=97.9% ent=0.11
+  ✅ [IN-DOMAIN] Tomato___Spider_mites Two-spotted_spider  →  pred=Tomato___Spider_mites Two-spot conf=99.8% ent=0.02
+  ❌ [IN-DOMAIN] Tomato___Target_Spot  →  pred=Tomato___Tomato_Yellow_Leaf_Cu conf=95.2% ent=0.21
+  ✅ [IN-DOMAIN] Tomato___Target_Spot  →  pred=Tomato___Target_Spot conf=99.8% ent=0.01
+  ✅ [IN-DOMAIN] Tomato___Target_Spot  →  pred=Tomato___Target_Spot conf=99.9% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Tomato___Tomato_Yellow_Leaf_Cu conf=99.8% ent=0.01
+  ✅ [IN-DOMAIN] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Tomato___Tomato_Yellow_Leaf_Cu conf=99.1% ent=0.06
+  ✅ [IN-DOMAIN] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Tomato___Tomato_Yellow_Leaf_Cu conf=71.6% ent=0.61
+  ✅ [IN-DOMAIN] Tomato___Tomato_mosaic_virus  →  pred=Tomato___Tomato_mosaic_virus conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Tomato_mosaic_virus  →  pred=Tomato___Tomato_mosaic_virus conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___Tomato_mosaic_virus  →  pred=Tomato___Tomato_mosaic_virus conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___healthy  →  pred=Tomato___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___healthy  →  pred=Tomato___healthy conf=100.0% ent=0.00
+  ✅ [IN-DOMAIN] Tomato___healthy  →  pred=Tomato___healthy conf=99.9% ent=0.01
+
+  📊 In-Domain Accuracy: 68/75 = 90.7%
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 2: Corruption Robustness (model should still predict)
+──────────────────────────────────────────────────────────────────────
+  ✅ [CORRUPT] Gaussian Blur (radius=3)  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ⚠️ [CORRUPT] Gaussian Blur (radius=8)  →  pred=Grape___healthy conf=94.8% ent=0.27
+  ✅ [CORRUPT] Salt & Pepper Noise  →  pred=Tomato___Early_blight conf=99.9% ent=0.01
+  ✅ [CORRUPT] Heavy Noise (20%)  →  pred=Tomato___Early_blight conf=69.9% ent=0.76
+  ✅ [CORRUPT] Low Brightness (0.2x)  →  pred=Tomato___Early_blight conf=94.4% ent=0.23
+  ⚠️ [CORRUPT] High Brightness (3x)  →  pred=Potato___Early_blight conf=30.2% ent=2.03
+  ⚠️ [CORRUPT] Low Contrast (0.2x)  →  pred=Tomato___Leaf_Mold conf=89.9% ent=0.37
+  ⚠️ [CORRUPT] High Saturation (5x)  →  pred=Grape___Esca_(Black_Measles) conf=84.0% ent=0.49
+  ✅ [CORRUPT] Grayscale  →  pred=Tomato___Early_blight conf=97.3% ent=0.13
+  ✅ [CORRUPT] 90° Rotation  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ✅ [CORRUPT] 180° Rotation  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ✅ [CORRUPT] Horizontal Flip  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ✅ [CORRUPT] Vertical Flip  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ✅ [CORRUPT] JPEG Compression (q=5)  →  pred=Tomato___Early_blight conf=48.0% ent=1.50
+  ✅ [CORRUPT] Tiny Size (32×32→224)  →  pred=Tomato___Early_blight conf=93.6% ent=0.27
+  ✅ [CORRUPT] Center Crop (50%)  →  pred=Tomato___Early_blight conf=99.7% ent=0.02
+  ✅ [CORRUPT] Random Erasing (30%)  →  pred=Tomato___Early_blight conf=99.3% ent=0.04
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 3: OOD Images (non-plant — should give low conf or high entropy)
+──────────────────────────────────────────────────────────────────────
+  ❌ [OOD] Solid Red image  →  pred=Corn_(maize)___Northern_L conf=88.0% ent=0.67 MISSED
+  ❌ [OOD] Solid Green image  →  pred=Corn_(maize)___Northern_L conf=76.0% ent=1.21 MISSED
+  ❌ [OOD] Solid Blue image  →  pred=Corn_(maize)___Northern_L conf=87.4% ent=0.71 MISSED
+  ❌ [OOD] Solid White image  →  pred=Corn_(maize)___Northern_L conf=81.1% ent=0.98 MISSED
+  ✅ [OOD] Solid Black image  →  pred=Corn_(maize)___Northern_L conf=49.5% ent=1.95 OOD✓
+  ✅ [OOD] Pure random noise  →  pred=Apple___Cedar_apple_rust conf=36.3% ent=1.76 OOD✓
+  ✅ [OOD] Gaussian noise  →  pred=Corn_(maize)___Common_rus conf=27.6% ent=2.45 OOD✓
+  ✅ [OOD] Checkerboard grid  →  pred=Tomato___Leaf_Mold conf=26.0% ent=2.70 OOD✓
+  ❌ [OOD] Horizontal stripes  →  pred=Corn_(maize)___Northern_L conf=99.5% ent=0.04 MISSED
+  ❌ [OOD] Vertical stripes  →  pred=Corn_(maize)___Northern_L conf=89.9% ent=0.46 MISSED
+  ❌ [OOD] Blue sky gradient  →  pred=Corn_(maize)___Northern_L conf=76.0% ent=1.21 MISSED
+  ✅ [OOD] Green grass texture  →  pred=Corn_(maize)___Northern_L conf=20.8% ent=2.35 OOD✓
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 4: Image Size & Aspect Ratio Edge Cases
+──────────────────────────────────────────────────────────────────────
+  ℹ️ [SIZE] 1×1  →  pred=Corn_(maize)___Northern_Leaf_B conf=76.4% ent=1.20
+  ℹ️ [SIZE] 10×10  →  pred=Grape___healthy conf=99.3% ent=0.06
+  ℹ️ [SIZE] 32×32  →  pred=Tomato___Early_blight conf=93.6% ent=0.27
+  ℹ️ [SIZE] 64×64  →  pred=Tomato___Early_blight conf=99.7% ent=0.02
+  ℹ️ [SIZE] 224×224  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ℹ️ [SIZE] 256×256  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ℹ️ [SIZE] 512×512  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ℹ️ [SIZE] 1024×1024  →  pred=Tomato___Early_blight conf=100.0% ent=0.00
+  ℹ️ [SIZE] 100×400  →  pred=Tomato___Early_blight conf=99.7% ent=0.02
+  ℹ️ [SIZE] 400×100  →  pred=Tomato___Early_blight conf=99.0% ent=0.06
+  ℹ️ [SIZE] 1×224  →  pred=Corn_(maize)___Northern_Leaf_B conf=99.6% ent=0.03
+  ℹ️ [SIZE] 224×1  →  pred=Corn_(maize)___Northern_Leaf_B conf=100.0% ent=0.00
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 5: Confidence Calibration
+──────────────────────────────────────────────────────────────────────
+  ℹ️ [CALIB] Average confidence  →  92.8%
+  ℹ️ [CALIB] Average accuracy  →  80.0%
+  ⚠️ [CALIB] Calibration gap  →  +12.8% (overconfident > 10%)
+
+  Confidence distribution:
+    0%–30%:  (0)
+    30%–50%:  (0)
+    50%–70%: ███ (3)
+    70%–85%: ██ (2)
+    85%–95%: ███ (3)
+    95%–101%: ██████████████████████ (22)
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 6: Top-5 Accuracy (true class anywhere in top 5 preds)
+──────────────────────────────────────────────────────────────────────
+  ❌ [TOP-5] Apple___Apple_scab  →  top5=['Tomato___Leaf_M', 'Tomato___Late_b', 'Grape___Leaf_bl']...
+  ❌ [TOP-5] Apple___Apple_scab  →  top5=['Tomato___Leaf_M', 'Grape___Leaf_bl', 'Tomato___Late_b']...
+  ❌ [TOP-5] Apple___Black_rot  →  top5=['Apple___healthy', 'Potato___health', 'Potato___Late_b']...
+  ❌ [TOP-5] Apple___Black_rot  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Apple___Cedar_apple_rust  →  top5=['Apple___Cedar_a', 'Potato___health', 'Apple___healthy']...
+  ✅ [TOP-5] Apple___Cedar_apple_rust  →  top5=['Apple___Cedar_a', 'Apple___healthy', 'Potato___health']...
+  ✅ [TOP-5] Apple___healthy  →  top5=['Apple___healthy', 'Apple___Apple_s', 'Tomato___Target']...
+  ✅ [TOP-5] Apple___healthy  →  top5=['Apple___healthy', 'Apple___Cedar_a', 'Apple___Apple_s']...
+  ✅ [TOP-5] Corn_(maize)___Cercospora_leaf_spot Gray  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___Cercospora_leaf_spot Gray  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___Common_rust_  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___Common_rust_  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___Northern_Leaf_Blight  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___Northern_Leaf_Blight  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___healthy  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Corn_(maize)___healthy  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+  ✅ [TOP-5] Grape___Black_rot  →  top5=['Grape___Black_r', 'Grape___Esca_(B', 'Grape___healthy']...
+  ✅ [TOP-5] Grape___Black_rot  →  top5=['Grape___Black_r', 'Grape___Esca_(B', 'Grape___healthy']...
+  ✅ [TOP-5] Grape___Esca_(Black_Measles)  →  top5=['Grape___Esca_(B', 'Grape___Black_r', 'Tomato___Early_']...
+  ✅ [TOP-5] Grape___Esca_(Black_Measles)  →  top5=['Grape___Esca_(B', 'Grape___Black_r', 'Tomato___Early_']...
+  ✅ [TOP-5] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  top5=['Grape___Leaf_bl', 'Grape___healthy', 'Grape___Black_r']...
+  ✅ [TOP-5] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  top5=['Grape___Leaf_bl', 'Grape___Black_r', 'Grape___healthy']...
+  ✅ [TOP-5] Grape___healthy  →  top5=['Grape___healthy', 'Grape___Black_r', 'Tomato___Spider']...
+  ✅ [TOP-5] Grape___healthy  →  top5=['Grape___healthy', 'Grape___Black_r', 'Apple___healthy']...
+  ✅ [TOP-5] Potato___Early_blight  →  top5=['Potato___Early_', 'Potato___health', 'Tomato___Early_']...
+  ✅ [TOP-5] Potato___Early_blight  →  top5=['Potato___Early_', 'Potato___health', 'Tomato___Early_']...
+  ✅ [TOP-5] Potato___Late_blight  →  top5=['Potato___Late_b', 'Potato___health', 'Tomato___Late_b']...
+  ✅ [TOP-5] Potato___Late_blight  →  top5=['Potato___Late_b', 'Potato___health', 'Tomato___Late_b']...
+  ✅ [TOP-5] Potato___healthy  →  top5=['Potato___health', 'Tomato___Leaf_M', 'Potato___Early_']...
+  ✅ [TOP-5] Potato___healthy  →  top5=['Potato___health', 'Tomato___Leaf_M', 'Potato___Early_']...
+  ✅ [TOP-5] Tomato___Bacterial_spot  →  top5=['Tomato___Bacter', 'Tomato___Spider', 'Tomato___health']...
+  ✅ [TOP-5] Tomato___Bacterial_spot  →  top5=['Tomato___Bacter', 'Tomato___Spider', 'Tomato___Early_']...
+  ✅ [TOP-5] Tomato___Early_blight  →  top5=['Tomato___Early_', 'Tomato___Leaf_M', 'Tomato___Septor']...
+  ✅ [TOP-5] Tomato___Early_blight  →  top5=['Tomato___Early_', 'Tomato___Leaf_M', 'Tomato___Bacter']...
+  ✅ [TOP-5] Tomato___Late_blight  →  top5=['Tomato___Late_b', 'Tomato___Tomato', 'Tomato___Early_']...
+  ✅ [TOP-5] Tomato___Late_blight  →  top5=['Tomato___Late_b', 'Tomato___Tomato', 'Tomato___Early_']...
+  ✅ [TOP-5] Tomato___Leaf_Mold  →  top5=['Tomato___Leaf_M', 'Tomato___Early_', 'Potato___health']...
+  ✅ [TOP-5] Tomato___Leaf_Mold  →  top5=['Tomato___Leaf_M', 'Tomato___Early_', 'Tomato___Tomato']...
+  ✅ [TOP-5] Tomato___Septoria_leaf_spot  →  top5=['Tomato___Septor', 'Tomato___Early_', 'Tomato___Leaf_M']...
+  ✅ [TOP-5] Tomato___Septoria_leaf_spot  →  top5=['Tomato___Septor', 'Tomato___Leaf_M', 'Tomato___Early_']...
+  ✅ [TOP-5] Tomato___Spider_mites Two-spotted_spider  →  top5=['Tomato___Spider', 'Tomato___Leaf_M', 'Tomato___Bacter']...
+  ✅ [TOP-5] Tomato___Spider_mites Two-spotted_spider  →  top5=['Tomato___Spider', 'Tomato___Bacter', 'Tomato___Leaf_M']...
+  ✅ [TOP-5] Tomato___Target_Spot  →  top5=['Tomato___Target', 'Potato___health', 'Tomato___Tomato']...
+  ✅ [TOP-5] Tomato___Target_Spot  →  top5=['Tomato___Target', 'Tomato___Tomato', 'Tomato___Septor']...
+  ✅ [TOP-5] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  top5=['Tomato___Target', 'Tomato___Tomato', 'Tomato___Spider']...
+  ✅ [TOP-5] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  top5=['Tomato___Tomato', 'Tomato___Target', 'Tomato___Late_b']...
+  ✅ [TOP-5] Tomato___Tomato_mosaic_virus  →  top5=['Tomato___Tomato', 'Tomato___Target', 'Tomato___Septor']...
+  ✅ [TOP-5] Tomato___Tomato_mosaic_virus  →  top5=['Tomato___Tomato', 'Tomato___Target', 'Tomato___Septor']...
+  ✅ [TOP-5] Tomato___healthy  →  top5=['Tomato___health', 'Tomato___Bacter', 'Tomato___Leaf_M']...
+  ✅ [TOP-5] Tomato___healthy  →  top5=['Tomato___health', 'Tomato___Tomato', 'Tomato___Target']...
+
+  📊 Top-5 Accuracy: 46/50 = 92.0%
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 7: Inference Latency
+──────────────────────────────────────────────────────────────────────
+  ℹ️ [SPEED] Avg latency (5 runs)  →  60ms
+  ℹ️ [SPEED] Min latency  →  57ms
+  ℹ️ [SPEED] Max latency  →  66ms
+  ✅ [SPEED] Latency < 500ms  →  60ms ✓
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 8: Per-Class Accuracy (5 images each)
+──────────────────────────────────────────────────────────────────────
+
+  Class                                            Acc Bar
+  ───────────────────────────────────────────── ────── ──────────
+  Apple___Apple_scab                               0%   ← WEAK
+  Apple___Black_rot                                0%   ← WEAK
+  Apple___Cedar_apple_rust                        60%  ██████
+  Corn_(maize)___healthy                          80%  ████████
+  Tomato___Bacterial_spot                         80%  ████████
+  Tomato___Spider_mites Two-spotted_spider_mite   80%  ████████
+  Tomato___Target_Spot                            80%  ████████
+  Apple___healthy                                100%  ██████████
+  Corn_(maize)___Cercospora_leaf_spot Gray_leaf  100%  ██████████
+  Corn_(maize)___Common_rust_                    100%  ██████████
+  Corn_(maize)___Northern_Leaf_Blight            100%  ██████████
+  Grape___Black_rot                              100%  ██████████
+  Grape___Esca_(Black_Measles)                   100%  ██████████
+  Grape___Leaf_blight_(Isariopsis_Leaf_Spot)     100%  ██████████
+  Grape___healthy                                100%  ██████████
+  Potato___Early_blight                          100%  ██████████
+  Potato___Late_blight                           100%  ██████████
+  Potato___healthy                               100%  ██████████
+  Tomato___Early_blight                          100%  ██████████
+  Tomato___Late_blight                           100%  ██████████
+  Tomato___Leaf_Mold                             100%  ██████████
+  Tomato___Septoria_leaf_spot                    100%  ██████████
+  Tomato___Tomato_Yellow_Leaf_Curl_Virus         100%  ██████████
+  Tomato___Tomato_mosaic_virus                   100%  ██████████
+  Tomato___healthy                               100%  ██████████
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 9: Real-World Downloaded Images
+──────────────────────────────────────────────────────────────────────
+  ✅ [REALWORLD] Apple___Apple_scab  →  pred=Apple___Apple_scab conf=99.9% ent=0.01
+  ✅ [REALWORLD] Apple___Apple_scab  →  pred=Apple___Apple_scab conf=100.0% ent=0.00
+  ✅ [REALWORLD] Apple___Apple_scab  →  pred=Apple___Apple_scab conf=100.0% ent=0.00
+  ❌ [REALWORLD] Tomato___healthy  →  pred=Apple___Cedar_apple_rust conf=94.7% ent=0.31
+  ❌ [REALWORLD] Tomato___Target_Spot  →  pred=Apple___healthy conf=58.2% ent=1.36
+  ❌ [REALWORLD] Tomato___Target_Spot  →  pred=Tomato___Spider_mites Two conf=33.2% ent=1.51
+  ❌ [REALWORLD] Tomato___Bacterial_spot  →  pred=Corn_(maize)___healthy conf=94.7% ent=0.32
+  ✅ [REALWORLD] Apple___healthy  →  pred=Apple___healthy conf=99.7% ent=0.02
+  ✅ [REALWORLD] Apple___healthy  →  pred=Apple___healthy conf=100.0% ent=0.00
+  ✅ [REALWORLD] Apple___healthy  →  pred=Apple___healthy conf=99.7% ent=0.02
+  ✅ [REALWORLD] Grape___healthy  →  pred=Grape___healthy conf=100.0% ent=0.00
+  ✅ [REALWORLD] Grape___healthy  →  pred=Grape___healthy conf=88.4% ent=0.48
+  ✅ [REALWORLD] Grape___healthy  →  pred=Grape___healthy conf=99.9% ent=0.01
+  ❌ [REALWORLD] Tomato___Early_blight  →  pred=Apple___Black_rot conf=87.3% ent=0.53
+  ❌ [REALWORLD] Tomato___Early_blight  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+  ❌ [REALWORLD] Grape___Black_rot  →  pred=Apple___Cedar_apple_rust conf=63.9% ent=0.70
+  ✅ [REALWORLD] Grape___Black_rot  →  pred=Grape___Black_rot conf=100.0% ent=0.00
+  ✅ [REALWORLD] Grape___Black_rot  →  pred=Grape___Black_rot conf=100.0% ent=0.00
+  ✅ [REALWORLD] Potato___Late_blight  →  pred=Potato___Late_blight conf=99.9% ent=0.01
+  ❌ [REALWORLD] Potato___Late_blight  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+  ✅ [REALWORLD] Potato___Late_blight  →  pred=Potato___Late_blight conf=99.7% ent=0.02
+  ❌ [REALWORLD] Tomato___Septoria_leaf_spot  →  pred=Tomato___Early_blight conf=77.9% ent=0.73
+  ❌ [REALWORLD] Tomato___Septoria_leaf_spot  →  pred=Grape___healthy conf=96.6% ent=0.22
+  ❌ [REALWORLD] Tomato___Septoria_leaf_spot  →  pred=Tomato___Early_blight conf=70.9% ent=1.13
+  ❌ [REALWORLD] Tomato___Spider_mites Two-spotted_spider  →  pred=Apple___Apple_scab conf=87.9% ent=0.42
+  ❌ [REALWORLD] Tomato___Spider_mites Two-spotted_spider  →  pred=Grape___healthy conf=39.5% ent=1.99
+  ✅ [REALWORLD] Corn_(maize)___Cercospora_leaf_spot Gray  →  pred=Corn_(maize)___Cercospora conf=98.7% ent=0.07
+  ✅ [REALWORLD] Corn_(maize)___Cercospora_leaf_spot Gray  →  pred=Corn_(maize)___Cercospora conf=98.9% ent=0.06
+  ✅ [REALWORLD] Corn_(maize)___Cercospora_leaf_spot Gray  →  pred=Corn_(maize)___Cercospora conf=99.9% ent=0.01
+  ❌ [REALWORLD] Potato___healthy  →  pred=Apple___Apple_scab conf=70.1% ent=0.89
+  ❌ [REALWORLD] Apple___Black_rot  →  pred=Apple___Cedar_apple_rust conf=52.0% ent=1.65
+  ❌ [REALWORLD] Apple___Black_rot  →  pred=Corn_(maize)___healthy conf=60.0% ent=1.49
+  ✅ [REALWORLD] Apple___Black_rot  →  pred=Apple___Black_rot conf=100.0% ent=0.00
+  ❌ [REALWORLD] Tomato___Tomato_mosaic_virus  →  pred=Apple___Black_rot conf=99.9% ent=0.01
+  ❌ [REALWORLD] Tomato___Tomato_mosaic_virus  →  pred=Apple___Black_rot conf=98.7% ent=0.08
+  ❌ [REALWORLD] Tomato___Tomato_mosaic_virus  →  pred=Tomato___Tomato_Yellow_Le conf=84.0% ent=0.73
+  ❌ [REALWORLD] Tomato___Late_blight  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+  ❌ [REALWORLD] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+  ❌ [REALWORLD] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Tomato___Septoria_leaf_sp conf=72.3% ent=1.07
+  ❌ [REALWORLD] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Apple___Apple_scab conf=70.1% ent=0.89
+  ❌ [REALWORLD] Potato___Early_blight  →  pred=Apple___Black_rot conf=87.6% ent=0.45
+  ❌ [REALWORLD] Potato___Early_blight  →  pred=Corn_(maize)___Northern_L conf=61.7% ent=1.16
+  ❌ [REALWORLD] Potato___Early_blight  →  pred=Apple___Apple_scab conf=70.1% ent=0.89
+  ✅ [REALWORLD] Corn_(maize)___Common_rust_  →  pred=Corn_(maize)___Common_rus conf=99.5% ent=0.04
+  ✅ [REALWORLD] Corn_(maize)___Common_rust_  →  pred=Corn_(maize)___Common_rus conf=90.1% ent=0.43
+  ❌ [REALWORLD] Corn_(maize)___Common_rust_  →  pred=Apple___Apple_scab conf=69.4% ent=0.89
+  ✅ [REALWORLD] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___Northern_L conf=99.9% ent=0.00
+  ✅ [REALWORLD] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___Northern_L conf=97.4% ent=0.14
+  ❌ [REALWORLD] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___healthy conf=99.7% ent=0.02
+  ❌ [REALWORLD] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Apple___Black_rot conf=99.7% ent=0.02
+  ❌ [REALWORLD] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Apple___Black_rot conf=100.0% ent=0.00
+  ❌ [REALWORLD] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Apple___healthy conf=99.0% ent=0.07
+  ❌ [REALWORLD] Grape___Esca_(Black_Measles)  →  pred=Corn_(maize)___healthy conf=68.9% ent=1.11
+  ✅ [REALWORLD] Corn_(maize)___healthy  →  pred=Corn_(maize)___healthy conf=99.9% ent=0.01
+  ✅ [REALWORLD] Corn_(maize)___healthy  →  pred=Corn_(maize)___healthy conf=100.0% ent=0.00
+  ✅ [REALWORLD] Corn_(maize)___healthy  →  pred=Corn_(maize)___healthy conf=100.0% ent=0.00
+  ✅ [REALWORLD] Apple___Cedar_apple_rust  →  pred=Apple___Cedar_apple_rust conf=99.9% ent=0.01
+  ✅ [REALWORLD] Apple___Cedar_apple_rust  →  pred=Apple___Cedar_apple_rust conf=100.0% ent=0.00
+  ✅ [REALWORLD] Apple___Cedar_apple_rust  →  pred=Apple___Cedar_apple_rust conf=90.6% ent=0.35
+
+  📊 Real-World Accuracy: 27/59 = 45.8%
+
+──────────────────────────────────────────────────────────────────────
+  SECTION 10: Prediction Consistency Across Augmentations
+──────────────────────────────────────────────────────────────────────
+
+  Base class: Tomato___Early_blight
+  ✅ [CONSIST] original  →  pred=Tomato___Early_blight conf=100.0%
+  ✅ [CONSIST] h-flip  →  pred=Tomato___Early_blight conf=100.0%
+  ✅ [CONSIST] v-flip  →  pred=Tomato___Early_blight conf=100.0%
+  ✅ [CONSIST] 90° rotate  →  pred=Tomato___Early_blight conf=100.0%
+  ✅ [CONSIST] slight bright  →  pred=Tomato___Early_blight conf=100.0%
+  ✅ [CONSIST] slight dark  →  pred=Tomato___Early_blight conf=100.0%
+  ✅ [CONSIST] slight contrast  →  pred=Tomato___Early_blight conf=100.0%
+  ℹ️ [CONSIST] Majority vote  →  Tomato___Early_blight (7/7 views)
+
+======================================================================
+  FINAL SUMMARY
+======================================================================
+
+  Total tests : 240
+  ✅ PASS     : 167
+  ❌ FAIL     : 50
+  ⚠️  WARN     : 5
+  ℹ️  INFO     : 18
+
+  Overall pass rate: 167/217 = 77.0%
+
+  In-Domain Accuracy :  90.7%  (68/75)
+  Top-5  Accuracy    :  92.0%  (46/50)
+  Real-World Acc     :  45.8%  (27/59)
+
+  ⚠️  Weak classes (<60%):
+     • Apple___Apple_scab  (0%)
+     • Apple___Black_rot  (0%)
+
+  ❌ Failed tests:
+     [IN-DOMAIN] Apple___Apple_scab  →  pred=Tomato___Leaf_Mold conf=56.2% ent=1.59
+     [IN-DOMAIN] Apple___Apple_scab  →  pred=Tomato___Leaf_Mold conf=61.9% ent=1.49
+     [IN-DOMAIN] Apple___Apple_scab  →  pred=Tomato___Leaf_Mold conf=64.5% ent=1.42
+     [IN-DOMAIN] Apple___Black_rot  →  pred=Corn_(maize)___Northern_Leaf_B conf=95.4% ent=0.28
+     [IN-DOMAIN] Apple___Black_rot  →  pred=Apple___healthy conf=99.6% ent=0.03
+     [IN-DOMAIN] Apple___Black_rot  →  pred=Apple___healthy conf=99.1% ent=0.06
+     [IN-DOMAIN] Tomato___Target_Spot  →  pred=Tomato___Tomato_Yellow_Leaf_Cu conf=95.2% ent=0.21
+     [OOD] Solid Red image  →  pred=Corn_(maize)___Northern_L conf=88.0% ent=0.67 MISSED
+     [OOD] Solid Green image  →  pred=Corn_(maize)___Northern_L conf=76.0% ent=1.21 MISSED
+     [OOD] Solid Blue image  →  pred=Corn_(maize)___Northern_L conf=87.4% ent=0.71 MISSED
+     [OOD] Solid White image  →  pred=Corn_(maize)___Northern_L conf=81.1% ent=0.98 MISSED
+     [OOD] Horizontal stripes  →  pred=Corn_(maize)___Northern_L conf=99.5% ent=0.04 MISSED
+     [OOD] Vertical stripes  →  pred=Corn_(maize)___Northern_L conf=89.9% ent=0.46 MISSED
+     [OOD] Blue sky gradient  →  pred=Corn_(maize)___Northern_L conf=76.0% ent=1.21 MISSED
+     [TOP-5] Apple___Apple_scab  →  top5=['Tomato___Leaf_M', 'Tomato___Late_b', 'Grape___Leaf_bl']...
+     [TOP-5] Apple___Apple_scab  →  top5=['Tomato___Leaf_M', 'Grape___Leaf_bl', 'Tomato___Late_b']...
+     [TOP-5] Apple___Black_rot  →  top5=['Apple___healthy', 'Potato___health', 'Potato___Late_b']...
+     [TOP-5] Apple___Black_rot  →  top5=['Corn_(maize)___', 'Corn_(maize)___', 'Corn_(maize)___']...
+     [REALWORLD] Tomato___healthy  →  pred=Apple___Cedar_apple_rust conf=94.7% ent=0.31
+     [REALWORLD] Tomato___Target_Spot  →  pred=Apple___healthy conf=58.2% ent=1.36
+     [REALWORLD] Tomato___Target_Spot  →  pred=Tomato___Spider_mites Two conf=33.2% ent=1.51
+     [REALWORLD] Tomato___Bacterial_spot  →  pred=Corn_(maize)___healthy conf=94.7% ent=0.32
+     [REALWORLD] Tomato___Early_blight  →  pred=Apple___Black_rot conf=87.3% ent=0.53
+     [REALWORLD] Tomato___Early_blight  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+     [REALWORLD] Grape___Black_rot  →  pred=Apple___Cedar_apple_rust conf=63.9% ent=0.70
+     [REALWORLD] Potato___Late_blight  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+     [REALWORLD] Tomato___Septoria_leaf_spot  →  pred=Tomato___Early_blight conf=77.9% ent=0.73
+     [REALWORLD] Tomato___Septoria_leaf_spot  →  pred=Grape___healthy conf=96.6% ent=0.22
+     [REALWORLD] Tomato___Septoria_leaf_spot  →  pred=Tomato___Early_blight conf=70.9% ent=1.13
+     [REALWORLD] Tomato___Spider_mites Two-spotted_spider  →  pred=Apple___Apple_scab conf=87.9% ent=0.42
+     [REALWORLD] Tomato___Spider_mites Two-spotted_spider  →  pred=Grape___healthy conf=39.5% ent=1.99
+     [REALWORLD] Potato___healthy  →  pred=Apple___Apple_scab conf=70.1% ent=0.89
+     [REALWORLD] Apple___Black_rot  →  pred=Apple___Cedar_apple_rust conf=52.0% ent=1.65
+     [REALWORLD] Apple___Black_rot  →  pred=Corn_(maize)___healthy conf=60.0% ent=1.49
+     [REALWORLD] Tomato___Tomato_mosaic_virus  →  pred=Apple___Black_rot conf=99.9% ent=0.01
+     [REALWORLD] Tomato___Tomato_mosaic_virus  →  pred=Apple___Black_rot conf=98.7% ent=0.08
+     [REALWORLD] Tomato___Tomato_mosaic_virus  →  pred=Tomato___Tomato_Yellow_Le conf=84.0% ent=0.73
+     [REALWORLD] Tomato___Late_blight  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+     [REALWORLD] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Apple___Black_rot conf=95.4% ent=0.22
+     [REALWORLD] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Tomato___Septoria_leaf_sp conf=72.3% ent=1.07
+     [REALWORLD] Grape___Leaf_blight_(Isariopsis_Leaf_Spo  →  pred=Apple___Apple_scab conf=70.1% ent=0.89
+     [REALWORLD] Potato___Early_blight  →  pred=Apple___Black_rot conf=87.6% ent=0.45
+     [REALWORLD] Potato___Early_blight  →  pred=Corn_(maize)___Northern_L conf=61.7% ent=1.16
+     [REALWORLD] Potato___Early_blight  →  pred=Apple___Apple_scab conf=70.1% ent=0.89
+     [REALWORLD] Corn_(maize)___Common_rust_  →  pred=Apple___Apple_scab conf=69.4% ent=0.89
+     [REALWORLD] Corn_(maize)___Northern_Leaf_Blight  →  pred=Corn_(maize)___healthy conf=99.7% ent=0.02
+     [REALWORLD] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Apple___Black_rot conf=99.7% ent=0.02
+     [REALWORLD] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Apple___Black_rot conf=100.0% ent=0.00
+     [REALWORLD] Tomato___Tomato_Yellow_Leaf_Curl_Virus  →  pred=Apple___healthy conf=99.0% ent=0.07
+     [REALWORLD] Grape___Esca_(Black_Measles)  →  pred=Corn_(maize)___healthy conf=68.9% ent=1.11
+
+======================================================================
+  TEST COMPLETE
+======================================================================
+

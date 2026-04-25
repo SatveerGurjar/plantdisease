@@ -1,3 +1,17 @@
+
+cd backend
+BDIR=$(pwd) MODEL_PATH=$BDIR/models/best_model.h5 MODEL_LABELS_PATH=$BDIR/labels.json \
+  /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/venv/bin/uvicorn \
+  app.main:app --app-dir $BDIR --host 0.0.0.0 --port 8000 --reload --reload-dir $BDIR/app
+
+
+
+
+cd frontend
+npm run dev
+
+
+
 # 🌱 Plant Disease Detection System
 
 A modern, production-ready plant disease detection application that uses deep learning to identify plant diseases from leaf images. Built with FastAPI backend and React TypeScript frontend, this system can detect diseases across multiple plant species including Apple, Corn, Grape, Potato, Tomato, Mango, Citrus, and Rice.
@@ -87,10 +101,7 @@ The model can detect **30+ diseases** across multiple plant species:
 - **Git**
 - 4GB RAM minimum (8GB recommended)
 
-### 1. Clone Repository
 
-```bash
-git clone https://github.com/pkparthk/Plant-Disease-Detection.git
 cd "Plant Disease Detection"
 ```
 
@@ -500,7 +511,3 @@ npm run build
 4. Push to the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-## 📞 Support
-
-- **Issues**: [GitHub Issues](https://github.com/pkparthk/Plant-Disease-Detection/issues)
-- **Repository**: [GitHub Repository](https://github.com/pkparthk/Plant-Disease-Detection)

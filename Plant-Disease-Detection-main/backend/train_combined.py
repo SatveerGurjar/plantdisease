@@ -20,6 +20,7 @@ Usage:
 import os, sys, json, shutil, argparse, zipfile, glob
 import numpy as np
 from pathlib import Path
+from collections import defaultdict
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 
@@ -233,27 +234,99 @@ def _cleanup_download(zip_path, extract_dir):
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def _random_background(size):
+    """Generate a realistic random background.
+
+    Choices now include grass, soil, concrete and wood textures so the model
+    sees the same backgrounds it will encounter in real-world (iNaturalist-style)
+    photos.  These are the backgrounds that caused the domain-gap failures in
+    the April 2026 real-world evaluation.
+    """
     h, w = size
-    choice = np.random.randint(5)
+    choice = np.random.randint(9)   # expanded from 5 → 9
     if choice == 0:
+        # Solid random colour
         color = np.random.randint(40, 180, size=3, dtype=np.uint8)
         bg = np.full((h, w, 3), color, dtype=np.uint8)
     elif choice == 1:
+        # Full random noise
         bg = np.random.randint(30, 200, size=(h, w, 3), dtype=np.uint8)
     elif choice == 2:
+        # Gradient
         top = np.random.randint(50, 200, size=3)
         bot = np.random.randint(50, 200, size=3)
         alpha = np.linspace(0, 1, h).reshape(h, 1, 1)
         bg = ((1 - alpha) * top + alpha * bot).astype(np.uint8)
         bg = np.broadcast_to(bg, (h, w, 3)).copy()
     elif choice == 3:
-        base_g = np.random.randint(60, 160)
-        bg = np.random.normal(loc=[base_g*0.6, base_g, base_g*0.3],
-                              scale=[20, 25, 15], size=(h, w, 3)).clip(0, 255).astype(np.uint8)
+        # Green-grass texture (the #1 real-world background)
+        base_g = np.random.randint(60, 130)
+        bg = np.random.normal(
+            loc=[base_g * 0.45, base_g, base_g * 0.25],
+            scale=[15, 20, 10], size=(h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
+        # Add fine grass-blade streaks (vertical noise bands)
+        streak_cols = np.random.choice(w, size=w // 4, replace=False)
+        for c in streak_cols:
+            cw = np.random.randint(1, 3)
+            brightness = np.random.uniform(0.7, 1.3)
+            c1, c2 = c, min(w, c + cw)
+            bg[:, c1:c2] = np.clip(bg[:, c1:c2] * brightness, 0, 255).astype(np.uint8)
+    elif choice == 4:
+        # Soil / dark-earth texture
+        base = np.random.randint(60, 130)
+        bg = np.random.normal(
+            loc=[base * 1.05, base * 0.75, base * 0.45],
+            scale=[18, 14, 10], size=(h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
+        # Add clumps (darker patches)
+        for _ in range(np.random.randint(3, 10)):
+            cy, cx = np.random.randint(0, h), np.random.randint(0, w)
+            ry, rx = np.random.randint(5, 25), np.random.randint(5, 25)
+            y1, y2 = max(0, cy - ry), min(h, cy + ry)
+            x1, x2 = max(0, cx - rx), min(w, cx + rx)
+            bg[y1:y2, x1:x2] = np.clip(bg[y1:y2, x1:x2] * 0.7, 0, 255).astype(np.uint8)
+    elif choice == 5:
+        # Concrete / asphalt (gray with slight variation)
+        base = np.random.randint(100, 180)
+        bg = np.random.normal(
+            loc=[base, base * 0.97, base * 0.93],
+            scale=[12, 12, 11], size=(h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
+    elif choice == 6:
+        # Wood / table surface (warm brown)
+        base = np.random.randint(80, 160)
+        bg = np.random.normal(
+            loc=[base * 1.15, base * 0.85, base * 0.50],
+            scale=[16, 14, 10], size=(h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
+        # Add wood-grain streaks (horizontal)
+        grain_rows = np.random.choice(h, size=h // 6, replace=False)
+        for rl in grain_rows:
+            scale = np.random.uniform(0.8, 1.2)
+            rw = np.random.randint(1, 4)
+            r1, r2 = rl, min(h, rl + rw)
+            bg[r1:r2, :] = np.clip(bg[r1:r2, :] * scale, 0, 255).astype(np.uint8)
+    elif choice == 7:
+        # Mixed outdoor: half-sky half-grass
+        sky_h = np.random.randint(h // 4, 3 * h // 4)
+        sky_base = np.random.randint(100, 200)
+        sky = np.random.normal(
+            loc=[sky_base * 0.55, sky_base * 0.75, sky_base],
+            scale=[12, 12, 15], size=(sky_h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
+        grass_base = np.random.randint(50, 120)
+        grass = np.random.normal(
+            loc=[grass_base * 0.45, grass_base, grass_base * 0.25],
+            scale=[14, 18, 10], size=(h - sky_h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
+        bg = np.concatenate([sky, grass], axis=0)
     else:
+        # Original brown-tone fallback
         base = np.random.randint(60, 140)
-        bg = np.random.normal(loc=[base*1.1, base*0.8, base*0.5],
-                              scale=[18, 15, 12], size=(h, w, 3)).clip(0, 255).astype(np.uint8)
+        bg = np.random.normal(
+            loc=[base * 1.1, base * 0.8, base * 0.5],
+            scale=[18, 15, 12], size=(h, w, 3)
+        ).clip(0, 255).astype(np.uint8)
     return bg
 
 
@@ -270,8 +343,13 @@ def _extract_leaf_mask(img_arr):
 
 
 def _apply_background_swap(img_arr):
-    """50% chance to replace white bg with random bg (PlantVillage images)."""
-    if np.random.random() > 0.5:
+    """80% chance to replace white bg with a realistic random bg (PlantVillage images).
+
+    Increased from 50% → 80% after the April 2026 real-world evaluation showed
+    the model was overconfident on images with grass/soil/concrete backgrounds —
+    a classic domain gap caused by training mostly on white-background lab photos.
+    """
+    if np.random.random() > 0.80:   # was 0.5; now only skips 20% of the time
         return img_arr
     h, w = img_arr.shape[:2]
     mask = _extract_leaf_mask(img_arr)
@@ -473,17 +551,37 @@ def load_combined_dataset(pv_dir, pd_dir):
     else:
         print("\n  ⚠️  PlantDoc not found — training with PlantVillage only")
 
+    # ─── Load downloaded real-world images (iNat + GBIF + Flickr) ───
+    rw_dir    = BACKEND_DIR / "plant_data" / "realworld"
+    rw_count  = 0
+    if rw_dir.exists():
+        print(f"\n  🌍 Downloaded real-world images (iNat/GBIF/Flickr):")
+        for cls_name in available:
+            cls_dir = rw_dir / cls_name
+            if not cls_dir.exists():
+                continue
+            images = list(cls_dir.glob("*.jpg")) + list(cls_dir.glob("*.JPG")) + \
+                     list(cls_dir.glob("*.jpeg")) + list(cls_dir.glob("*.png"))
+            if not images:
+                continue
+            for img_path in images:
+                file_paths.append(str(img_path))
+                labels.append(class_to_idx[cls_name])
+                is_realworld.append(True)   # light augmentation — no bg swap
+            rw_count += len(images)
+            print(f"    {cls_name}: {len(images)}")
+        print(f"  Downloaded real-world total: {rw_count}")
+
     total = len(file_paths)
-    print(f"\n  ═══ COMBINED: {total} images ({pv_count} lab + {pd_count} real-world) ═══")
+    print(f"\n  ═══ COMBINED: {total} images ({pv_count} lab + {pd_count} PlantDoc + {rw_count} downloaded real-world) ═══")
     print(f"  Classes: {len(available)}")
 
-    # Shuffle and split (85/15)
-    indices = np.arange(total)
-    np.random.seed(42)
-    np.random.shuffle(indices)
-
-    split = int(total * 0.85)
-    train_idx, val_idx = indices[:split], indices[split:]
+    # ─── Stratified split (85/15) — preserves class proportions ───
+    from sklearn.model_selection import train_test_split
+    indices = list(range(total))
+    train_idx, val_idx = train_test_split(
+        indices, test_size=0.15, stratify=labels, random_state=42
+    )
 
     train_paths   = [file_paths[i] for i in train_idx]
     train_labels  = [labels[i] for i in train_idx]
@@ -492,11 +590,44 @@ def load_combined_dataset(pv_dir, pd_dir):
     val_labels    = [labels[i] for i in val_idx]
     val_real      = [is_realworld[i] for i in val_idx]
 
+    # ─── Balance classes: oversample minority, cap majority ───
+    # Target: each class should have between MIN_PER_CLASS and MAX_PER_CLASS
+    MIN_PER_CLASS = 600   # oversample tiny classes up to this
+    MAX_PER_CLASS = 2000  # cap huge classes (Tomato_healthy=5357 biases model)
+    from collections import defaultdict
+    class_indices = defaultdict(list)
+    for i, lbl in enumerate(train_labels):
+        class_indices[lbl].append(i)
+
+    balanced_indices = []
+    for cls_id, idx_list in class_indices.items():
+        n = len(idx_list)
+        cls_name = available[cls_id] if cls_id < len(available) else str(cls_id)
+        if n < MIN_PER_CLASS:
+            # Oversample: repeat indices to reach MIN_PER_CLASS
+            oversampled = list(idx_list) * (MIN_PER_CLASS // n + 1)
+            oversampled = oversampled[:MIN_PER_CLASS]
+            balanced_indices.extend(oversampled)
+            print(f"    ↑ Oversampled {cls_name}: {n} → {MIN_PER_CLASS}")
+        elif n > MAX_PER_CLASS:
+            # Cap: randomly select MAX_PER_CLASS
+            np.random.seed(42)
+            capped = list(np.random.choice(idx_list, MAX_PER_CLASS, replace=False))
+            balanced_indices.extend(capped)
+            print(f"    ↓ Capped {cls_name}: {n} → {MAX_PER_CLASS}")
+        else:
+            balanced_indices.extend(idx_list)
+
+    # Rebuild balanced training set
+    train_paths   = [train_paths[i] for i in balanced_indices]
+    train_labels  = [train_labels[i] for i in balanced_indices]
+    train_real    = [train_real[i] for i in balanced_indices]
+
     real_in_train = sum(train_real)
-    print(f"  Train: {len(train_paths)} ({real_in_train} real-world)")
+    print(f"  Train (balanced): {len(train_paths)} ({real_in_train} real-world)")
     print(f"  Val:   {len(val_paths)}")
 
-    # Class weights
+    # Class weights (still use balanced weights on top of resampling)
     from sklearn.utils.class_weight import compute_class_weight
     unique_labels = np.unique(train_labels)
     weights = compute_class_weight('balanced', classes=unique_labels, y=train_labels)

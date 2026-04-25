@@ -19,6 +19,15 @@ export interface PredictionResult {
   urgency?: string;
   economic_impact?: string;
   timestamp?: string; // Optional since we add it in API client
+  unsupported_plant?: boolean;
+  unsupported_message?: string;
+  best_guess?: string;
+  best_guess_score?: number;
+  is_ood?: boolean;
+  prediction_entropy?: number;
+  scene_warning?: boolean;
+  scene_message?: string;
+  outdoor_note?: string;
 }
 
 export interface PredictionResponse {

@@ -39,6 +39,7 @@ export function HomePage() {
     bestGuess: string;
     message: string;
     isOutdoor: boolean;
+    isOod: boolean;
   } | null>(null);
 
   const mutation = useMutation({
@@ -56,6 +57,7 @@ export function HomePage() {
           bestGuess: data.best_guess || "Unknown",
           message: msg,
           isOutdoor: msg.toLowerCase().includes('outdoor'),
+          isOod: data.is_ood || false,
         });
         setIsUnsupported(true);
         setShowUnsupportedPopup(true);
@@ -360,7 +362,15 @@ export function HomePage() {
                         ) : mutation.isError ? (
                           <div className="space-y-4">
                             <p className="text-red-600 font-semibold flex items-center gap-2">
-                              <XCircle className="h-5 w-5" /> Analysis failed
+                              <XCircle className="h-5 w-5" />
+                              {showNotPlantPopup
+                                ? "This doesn't look like a plant leaf"
+                                : "Analysis failed"}
+                            </p>
+                            <p className="text-gray-500 text-sm">
+                              {showNotPlantPopup
+                                ? "Please upload a close-up photo of a real plant leaf."
+                                : (mutation.error as any)?.message || "An unexpected error occurred."}
                             </p>
                             <button onClick={handleReset} className="btn-ghost px-4 py-2.5 text-sm">
                               <RefreshCw className="h-4 w-4" /> Try another image
@@ -634,7 +644,7 @@ export function HomePage() {
         </div>
       )}
 
-      {/* Unsupported Plant */}
+      {/* Unsupported Plant / Out-of-Distribution Leaf */}
       {showUnsupportedPopup && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-50 p-4" onClick={() => setShowUnsupportedPopup(false)}>
           <div className="pop-in bg-white rounded-2xl p-8 max-w-md w-full relative shadow-elevated" onClick={e => e.stopPropagation()}>
@@ -645,18 +655,37 @@ export function HomePage() {
               <XCircle className="h-5 w-5" />
             </button>
             <div className="flex flex-col items-center text-center gap-5">
-              <div className="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center">
-                <AlertCircle className="h-8 w-8 text-amber-500" />
+              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center ${unsupportedInfo?.isOod ? "bg-red-50" : "bg-amber-50"}`}>
+                <AlertCircle className={`h-8 w-8 ${unsupportedInfo?.isOod ? "text-red-500" : "text-amber-500"}`} />
               </div>
               <div>
                 <h3 className="text-xl font-extrabold text-gray-900">
-                  {unsupportedInfo?.isOutdoor ? "Outdoor Photo Detected" : "Plant Not in Dataset"}
+                  {unsupportedInfo?.isOod
+                    ? "Unsupported Plant Detected"
+                    : unsupportedInfo?.isOutdoor
+                    ? "Outdoor Photo Detected"
+                    : "Plant May Not Be In Dataset"}
                 </h3>
-                <p className="text-gray-500 text-sm mt-1">
-                  {unsupportedInfo?.message || "Our model could not confidently identify this plant."}
+                <p className="text-gray-500 text-sm mt-2 leading-relaxed">
+                  {unsupportedInfo?.isOod
+                    ? "This leaf does not appear to belong to any of the plants our AI was trained on. The result cannot be trusted."
+                    : unsupportedInfo?.message || "Our model could not confidently identify this plant."}
                 </p>
               </div>
-              {unsupportedInfo && !unsupportedInfo.isOutdoor && (
+
+              {/* Warning notice for OOD */}
+              {unsupportedInfo?.isOod && (
+                <div className="w-full bg-red-50/80 rounded-xl p-4 text-left text-sm border border-red-200/50 space-y-2">
+                  <p className="font-semibold text-red-800 text-xs uppercase tracking-wider">Why is this happening?</p>
+                  <p className="text-red-700 text-sm leading-relaxed">
+                    Our AI is trained exclusively on 5 plant types and 25 leaf conditions. When it encounters a leaf from a different plant
+                    (e.g. mango, banana, rose, neem), the model's uncertainty is very high. We detect this automatically and warn you instead
+                    of showing a misleading result.
+                  </p>
+                </div>
+              )}
+
+              {unsupportedInfo && !unsupportedInfo.isOod && !unsupportedInfo.isOutdoor && (
                 <div className="w-full bg-gray-50/80 rounded-xl p-4 text-sm border border-gray-100 space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-gray-500">Confidence</span>
@@ -669,19 +698,29 @@ export function HomePage() {
                 </div>
               )}
               <div className="w-full bg-gray-50/80 rounded-xl p-4 text-left border border-gray-100">
-                <p className="section-label mb-3">Supported Plants</p>
+                <p className="section-label mb-3">Supported Plants Only</p>
                 <div className="flex flex-wrap gap-2">
                   {PLANTS.map(({ name, emoji }) => (
                     <span key={name} className="inline-flex items-center gap-1.5 bg-white border border-gray-200 text-gray-700 text-sm px-3 py-1.5 rounded-lg shadow-sm">{emoji} {name}</span>
                   ))}
                 </div>
               </div>
-              <button
-                onClick={() => setShowUnsupportedPopup(false)}
-                className="btn-primary w-full py-3"
-              >
-                View Best Guess <ChevronRight className="h-4 w-4" />
-              </button>
+              <div className="w-full flex gap-3">
+                <button
+                  onClick={() => { setShowUnsupportedPopup(false); handleReset(); }}
+                  className="flex-1 py-3 rounded-xl font-semibold text-sm border border-gray-200 text-gray-700 hover:bg-gray-50 transition-colors"
+                >
+                  Upload Different Photo
+                </button>
+                {!unsupportedInfo?.isOod && (
+                  <button
+                    onClick={() => setShowUnsupportedPopup(false)}
+                    className="flex-1 btn-primary py-3 text-sm"
+                  >
+                    View Best Guess <ChevronRight className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
         </div>

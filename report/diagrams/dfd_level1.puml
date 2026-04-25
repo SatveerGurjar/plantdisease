@@ -1,0 +1,38 @@
+@startuml DFD_Level1
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam shadowing false
+
+title Plant Disease Detection System — DFD Level 1
+
+' ---- External entities ----
+rectangle "Farmer\n/ User" as User  #DAE8FC
+rectangle "Admin"          as Admin #FFE6CC
+
+' ---- Data Stores ----
+database "DS1: ML Model\n(MobileNetV2)" as DS_Model   #FFF9C4
+database "DS2: Disease\nConfiguration\n(JSON)"        as DS_Config  #FFF9C4
+database "DS3: Audit\nLogs"                            as DS_Audit   #FFF9C4
+
+' ---- Processes ----
+rectangle "P1\nImage Upload\n& Validation"  as P1 #D5E8D4
+rectangle "P2\nImage\nPreprocessing"        as P2 #D5E8D4
+rectangle "P3\nML Inference\n& OOD Detection" as P3 #D5E8D4
+rectangle "P4\nResult\nAggregation"         as P4 #D5E8D4
+rectangle "P5\nSecurity &\nRate Limiting"   as P5 #D5E8D4
+
+' ---- Flows ----
+User  --> P1 : Raw Image File
+P1    --> P5 : HTTP Request
+P5    --> P1 : Auth OK / Reject
+P1    --> P2 : Validated Image Bytes
+P2    --> P3 : Preprocessed Tensor\n(224×224 normalized)
+P3    --> DS_Model  : Inference Request
+DS_Model --> P3     : Raw Logits
+P3    --> P4 : Probabilities +\nEntropy Score
+DS_Config --> P4    : Disease Metadata\n(symptoms, treatment,\nseverity)
+P4    --> User      : PredictionResponse\n(JSON)
+P5    --> DS_Audit  : Event Log Entry
+Admin --> DS_Config : Update Config
+Admin --> DS_Audit  : Read Audit Logs
+@enduml

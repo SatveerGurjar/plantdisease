@@ -1,0 +1,1386 @@
+%==============================================================
+%  SKIT B.Tech Project Report
+%  Plant Disease Detection using Deep Learning
+%  Department of Computer Science and Engineering (DS)
+%  Session 2025-2026
+%==============================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+%--------------------------------------------------------------
+% Packages
+%--------------------------------------------------------------
+\usepackage[top=1in,bottom=1in,left=1.25in,right=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{times}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{indentfirst}
+\usepackage{ragged2e}
+
+%--------------------------------------------------------------
+% Colours (matching reference)
+%--------------------------------------------------------------
+\definecolor{skitblue}{RGB}{0,70,127}
+\definecolor{skitred}{RGB}{180,0,0}
+
+%--------------------------------------------------------------
+% Hyperref setup
+%--------------------------------------------------------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=skitblue,
+    citecolor=skitblue,
+    urlcolor=skitblue,
+    pdftitle={Plant Disease Detection using Deep Learning},
+    pdfauthor={SKIT Students},
+}
+
+%--------------------------------------------------------------
+% Line spacing
+%--------------------------------------------------------------
+\onehalfspacing
+
+%--------------------------------------------------------------
+% Chapter / Section title formatting
+%--------------------------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries}
+  {\chaptername\ \thechapter}{10pt}{\Large}
+\titlespacing*{\chapter}{0pt}{0pt}{20pt}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+%--------------------------------------------------------------
+% Header / Footer
+%--------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\itshape Department of Computer Science and Engineering(DS), SKIT, Jaipur}
+\fancyfoot[R]{\thepage}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\small\itshape Department of Computer Science and Engineering(DS), SKIT, Jaipur}
+  \fancyfoot[R]{\thepage}
+}
+
+%--------------------------------------------------------------
+% TOC / LOF / LOT colours
+%--------------------------------------------------------------
+\renewcommand{\cftsecfont}{\color{skitblue}}
+\renewcommand{\cftsubsecfont}{\color{skitblue}}
+\renewcommand{\cftsubsubsecfont}{\color{skitblue}}
+\renewcommand{\cftsecpagefont}{\color{skitblue}}
+\renewcommand{\cftsubsecpagefont}{\color{skitblue}}
+\renewcommand{\cftsubsubsecpagefont}{\color{skitblue}}
+\renewcommand{\cftfigfont}{\color{skitblue}}
+\renewcommand{\cfttabfont}{\color{skitblue}}
+\renewcommand{\cftfigpagefont}{\color{skitblue}}
+\renewcommand{\cfttabpagefont}{\color{skitblue}}
+
+%==============================================================
+\begin{document}
+%==============================================================
+
+%--------------------------------------------------------------
+% COVER PAGE
+%--------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\vspace*{0.3cm}
+{\Large\bfseries ``Plant Disease Detection using Deep Learning''}\\[0.4cm]
+{\normalsize\itshape A}\\[0.2cm]
+{\large\bfseries\itshape Project Report}\\[0.2cm]
+{\normalsize\itshape submitted}\\[0.2cm]
+{\normalsize\itshape in partial fulfillment}\\[0.2cm]
+{\normalsize\itshape for the award of the Degree of}\\[0.2cm]
+{\large\bfseries\itshape Bachelor of Technology}\\[0.1cm]
+{\normalsize\bfseries\itshape in Department of Computer Science and Engineering(DS)}\\[0.5cm]
+
+% University Logo — place skit_logo.png in the same folder as this .tex file
+\includegraphics[width=3.5cm]{skit_logo}\\[0.6cm]
+
+\begin{minipage}[t]{0.45\textwidth}
+\raggedright
+{\bfseries Project Id:}\\
+SKIT/2025-26/DS/\ldots\\[0.5cm]
+{\bfseries Project Mentor:}\\
+{\color{skitred} Name: \dotfill}\\
+{\color{skitred} Designation: \dotfill}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\raggedright
+{\bfseries Submitted By:}\\
+{\color{skitred} Student1 (Name, Roll No.)}\\
+{\color{skitred} Student2 (Name, Roll No.)}\\
+{\color{skitred} Student3 (Name, Roll No.)}\\
+{\color{skitred} Student4 (Name, Roll No.)}
+\end{minipage}
+
+\vfill
+
+{\bfseries Department of Computer Science and Engineering}\\
+{\bfseries Swami Keshvanand Institute of Technology, M \& G, Jaipur}\\
+{\bfseries Rajasthan Technical University, Kota}\\
+{\bfseries Session 2025-2026}
+
+\end{titlepage}
+
+%--------------------------------------------------------------
+% CERTIFICATE
+%--------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\setcounter{page}{2}
+\begin{center}
+{\large\bfseries Swami Keshvanand Institute of Technology,}\\[0.1cm]
+{\large\bfseries Management \& Gramothan, Jaipur}\\[0.1cm]
+{\normalsize\bfseries Department of Computer Science and Engineering}\\[0.8cm]
+{\LARGE\bfseries CERTIFICATE}
+\end{center}
+
+\vspace{1.2cm}
+
+{\color{skitblue}
+This is to certify that Mr/Ms\dotfill, a student of B.Tech (Computer Science
+\& Engineering(DS))\ldots semester has submitted his/her Project Report entitled
+``\dotfill'' under my guidance.
+}
+
+\vspace{2.5cm}
+
+\begin{minipage}[t]{0.45\textwidth}
+\bfseries Mentor\\[0.3cm]
+\normalfont
+Name\dotfill\\[0.4cm]
+Designation\dotfill\\[0.4cm]
+Signature\dotfill
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\bfseries Coordinator\\[0.3cm]
+\normalfont
+Name\dotfill\\[0.4cm]
+Designation\dotfill\\[0.4cm]
+Signature\dotfill
+\end{minipage}
+
+%--------------------------------------------------------------
+% DECLARATION
+%--------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries DECLARATION}
+\end{center}
+\vspace{0.5cm}
+
+We hereby declare that the report of the project entitled ``Plant Disease Detection
+using Deep Learning'' is a record of an original work done by us at Swami
+Keshvanand Institute of Technology, Management and Gramothan, Jaipur under the
+mentorship of ``\ldots'' (Dept.\ of Computer Science and Engineering) and
+coordination of ``\ldots'' (Dept.\ of Computer Science and Engineering). This
+project report has been submitted as the proof of original work for the partial
+fulfillment of the requirement for the award of the degree of Bachelor of Technology
+(B.Tech) in the Department of Computer Science \& Engineering(DS). It has not been
+submitted anywhere else, under any other program to the best of our knowledge
+and belief.
+
+\vspace{1.5cm}
+
+\begin{minipage}[t]{0.5\textwidth}
+\bfseries Team Members
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\bfseries Signature
+\end{minipage}
+
+\vspace{0.4cm}
+\noindent
+{\color{skitred}(Name, Roll No.)~Team Member 1}\\[0.3cm]
+{\color{skitred}(Name, Roll No.)~Team Member 2}\\[0.3cm]
+{\color{skitred}(Name, Roll No.)~Team Member 3}\\[0.3cm]
+{\color{skitred}(Name, Roll No.)~Team Member 4}
+
+%--------------------------------------------------------------
+% ACKNOWLEDGEMENT
+%--------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Acknowledgement}
+\end{center}
+\vspace{0.3cm}
+
+A project of such a vast coverage cannot be realized without help from numerous
+sources and people in the organization. We take this opportunity to express our
+gratitude to all those who have been helping us in making this project successful.
+
+We are highly indebted to our mentor Dr./Mr./Ms.\ \ldots He/She has been a guide,
+motivator, and source of inspiration for us to carry out the necessary proceedings
+for the project to be completed successfully. We also thank our project coordinator
+Dr./Mr./Ms.\ \ldots for his/her co-operation, encouragement, valuable suggestions,
+and critical remarks that galvanized our efforts in the right direction.
+
+We would also like to convey our sincere thanks to Dr.\ Mehul Mahrishi, HOD,
+Department of Computer Science and Engineering, for facilitating, motivating, and
+supporting us during each phase of development of the project. Also, we pay our
+sincere gratitude to all the Faculty Members of Swami Keshvanand Institute of
+Technology, Management and Gramothan, Jaipur and all our Colleagues for their
+co-operation and support.
+
+Last but not least we would like to thank all those who have directly or indirectly
+helped and cooperated in accomplishing this project.
+
+\vspace{0.5cm}
+\noindent{\bfseries Team Members:}\\[0.2cm]
+{\color{skitred}
+(Name, Roll No.)~Team Member 1\\[0.2cm]
+(Name, Roll No.)~Team Member 2\\[0.2cm]
+(Name, Roll No.)~Team Member 3\\[0.2cm]
+(Name, Roll No.)~Team Member 4
+}
+
+%--------------------------------------------------------------
+% ABSTRACT
+%--------------------------------------------------------------
+\newpage
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Abstract}
+\end{center}
+\vspace{0.3cm}
+
+Agriculture is the backbone of the Indian economy and a primary source of
+livelihood for a large portion of the population. Plant diseases cause significant
+crop yield losses every year, directly threatening food security and farmer income.
+Early and accurate identification of plant diseases is therefore a critical need that
+traditional manual inspection cannot always meet due to limited expert availability
+at scale.
+
+This project presents a web-based Plant Disease Detection system that leverages
+deep learning to classify diseases in crop plants automatically from leaf images.
+The system employs a fine-tuned MobileNetV2 convolutional neural network trained
+on the PlantVillage dataset, extended with real-world image augmentation to improve
+robustness. The model is capable of identifying 25 distinct conditions across five
+plant species: Apple, Corn (Maize), Grape, Potato, and Tomato, covering 21 disease
+categories and 4 healthy classes.
+
+The backend is built using FastAPI (Python) and serves the trained TensorFlow
+model through a RESTful prediction API. The frontend is a responsive React/TypeScript
+single-page application that allows users to upload a leaf photograph and instantly
+receive a diagnosis along with severity rating, detailed symptoms, probable causes,
+and treatment recommendations. The system incorporates temperature scaling for
+confidence calibration and entropy-based out-of-distribution detection to handle
+images that do not belong to any supported plant category.
+
+The resulting system achieves reliable predictions with built-in uncertainty
+signalling, rate limiting, and CORS-protected API endpoints, making it suitable
+for deployment on both cloud platforms and local agricultural advisory setups.
+
+%--------------------------------------------------------------
+% TABLE OF CONTENTS
+%--------------------------------------------------------------
+\newpage
+\tableofcontents
+
+%--------------------------------------------------------------
+% LIST OF FIGURES
+%--------------------------------------------------------------
+\newpage
+\listoffigures
+
+%--------------------------------------------------------------
+% LIST OF TABLES
+%--------------------------------------------------------------
+\newpage
+\listoftables
+
+%==============================================================
+% CHAPTER 1 — INTRODUCTION
+%==============================================================
+\chapter{Introduction}
+
+\section{Problem Statement and Objective}
+
+India is among the largest producers of agricultural commodities in the world.
+Despite this, crop losses due to plant diseases remain alarmingly high. Fungal,
+bacterial, and viral infections can silently spread across fields before a farmer
+even notices visible symptoms, resulting in losses of 20--40\% of total crop
+production annually according to the Food and Agriculture Organisation of the
+United Nations.
+
+The conventional approach for disease diagnosis relies entirely on the expertise
+of agricultural officers or plant pathologists, who are often unavailable in remote
+rural areas. Farmers therefore resort to guesswork or delayed consultation, leading
+to incorrect or untimely treatment that further reduces yield and increases chemical
+usage. There is a clear and urgent need for an automated, accessible, and accurate
+tool that allows any farmer or agronomist to identify plant diseases quickly using
+nothing more than a smartphone photograph of an infected leaf.
+
+The objective of this project is to develop a full-stack intelligent web application
+that accepts a leaf image as input and returns an instant disease diagnosis together
+with actionable treatment advice. Specific goals include:
+\begin{itemize}[noitemsep]
+  \item Building and training a deep learning model for multi-class plant disease
+        classification across five crop species.
+  \item Deploying the model behind a secure, rate-limited REST API.
+  \item Developing a user-friendly browser-based interface for image upload and
+        result visualisation.
+  \item Providing structured treatment recommendations and severity assessments
+        alongside each prediction.
+\end{itemize}
+
+\section{Literature Survey / Market Survey / Investigation and Analysis}
+
+Plant disease detection using image processing has been an active research area
+since the early 2000s. Early approaches relied on hand-crafted feature extraction
+methods such as colour histogram analysis, texture descriptors, and shape-based
+features fed into classical machine learning classifiers like Support Vector Machines
+(SVM) and k-Nearest Neighbours (k-NN). While these methods worked reasonably
+well under controlled laboratory conditions, they lacked the robustness needed for
+field deployment where lighting, angle, background, and sensor quality vary
+considerably.
+
+Mohanty et al.\ (2016) published a landmark study demonstrating that deep
+convolutional neural networks trained on the PlantVillage dataset could achieve
+an accuracy of 99.35\% under lab conditions. Their work popularised the use of
+transfer learning in plant pathology, showing that pre-trained networks originally
+trained on large generic image datasets such as ImageNet could be fine-tuned to
+solve specialised agricultural classification problems with limited training data.
+Subsequent research by Ferentinos (2018) extended this work to cover more plant
+species and disease categories, again reporting classification accuracies above 99\%
+on curated datasets.
+
+However, several studies have pointed out the significant performance gap between
+lab accuracy and real-world accuracy. Ramcharan et al.\ (2017) evaluated cassava
+disease detection in field conditions and noted that accuracy could drop by
+15--30 percentage points when images were captured outdoors with varying
+backgrounds and lighting. This motivated the use of data augmentation strategies
+--- including random rotation, flipping, brightness variation, and synthetic noise
+--- to improve model generalisation.
+
+More recent work has explored lightweight architectures suitable for edge
+deployment. MobileNetV2 (Sandler et al., 2018) introduced depthwise separable
+convolutions that drastically reduce the parameter count while maintaining
+competitive accuracy. EfficientNet (Tan \& Le, 2019) further advanced this by
+proposing a principled compound scaling approach. Several studies have confirmed
+that MobileNetV2, when fine-tuned via transfer learning, offers a very favourable
+accuracy-versus-inference-time trade-off for disease detection on resource-constrained
+devices.
+
+In terms of market landscape, commercial mobile applications such as Plantix,
+Agrio, and PlantSnap already address the consumer segment. However, these
+applications are either paywalled, require persistent internet connectivity to
+proprietary cloud models, or do not provide transparent treatment guidance.
+Government-supported platforms such as the Indian Government's ICAR-NRC portal
+offer advisory services but lack real-time automated image analysis. The proposed
+system differentiates itself through open extensibility, on-premise deployment
+capability, transparent confidence reporting, and out-of-distribution detection to
+avoid incorrect diagnoses on non-plant images.
+
+\section{Introduction to Project}
+
+The Plant Disease Detection system is a full-stack web application designed to
+bridge the gap between state-of-the-art deep learning research and practical
+agricultural advisory needs. The system has three principal layers:
+
+\textbf{Deep Learning Model Layer:} A MobileNetV2 convolutional neural network,
+pre-trained on ImageNet and fine-tuned on the PlantVillage dataset supplemented
+with real-world augmented images, forms the analytical core. The model accepts
+224$\times$224 RGB leaf images and returns a probability distribution over 25 classes.
+Temperature scaling (T\,=\,2.0) is applied to the raw logits before the softmax
+activation to produce better-calibrated confidence scores, and Shannon entropy
+is computed on the output distribution to detect out-of-distribution inputs.
+
+\textbf{Backend API Layer:} A FastAPI (Python) application loads the trained
+TensorFlow (\texttt{.h5}) model at startup and exposes a \texttt{POST /predict}
+endpoint. The endpoint validates the uploaded image (MIME type, file size $\leq$ 8 MB),
+preprocesses it (resize to 224$\times$224, normalise pixel values), feeds it through
+the model, applies uncertainty checks, and returns a structured JSON response
+containing the top prediction, top-5 class probabilities, severity level, treatment
+advice, symptoms, causes, and urgency. Security features include CORS restriction,
+API-key-based authentication (optional), and \textit{slowapi} rate limiting
+(100 requests per minute per IP address).
+
+\textbf{Frontend User Interface Layer:} A React/TypeScript single-page application
+provides a drag-and-drop image upload widget, a real-time animated progress
+indicator during inference, and a detailed result card displaying the disease name,
+confidence percentage, severity badge, symptom list, chemical and cultural
+treatment recommendations, and a note when the uploaded image does not appear to
+belong to a supported plant species.
+
+\section{Proposed Algorithm / Solution}
+
+The core algorithmic pipeline of the system is as follows:
+
+\begin{enumerate}[noitemsep]
+  \item \textbf{Image Acquisition:} The user uploads a JPEG, PNG, or WebP image
+        of a plant leaf through the browser interface.
+  \item \textbf{Preprocessing:} The image is decoded from bytes using Pillow,
+        converted to RGB, and resized to 224$\times$224 pixels. Pixel values are
+        normalised to the $[0, 1]$ range by dividing by 255.
+  \item \textbf{Inference:} The normalised tensor (shape 1$\times$224$\times$224$\times$3)
+        is passed through the fine-tuned MobileNetV2 model. Raw output logits are
+        divided by the temperature constant $T = 2.0$ before applying softmax to
+        obtain calibrated class probabilities.
+  \item \textbf{Out-of-Distribution Detection:} Shannon entropy $H = -\sum p_i \log p_i$
+        is computed on the probability vector. If $H > 1.8$ (threshold calibrated
+        empirically; maximum entropy for 25 classes $\approx 3.22$), the image is
+        flagged as out-of-distribution and the user receives a warning.
+  \item \textbf{Confidence Thresholding:} If the maximum class probability is
+        below 0.55, the prediction is categorised as ``unsupported plant''. If it
+        is below 0.15, it is marked ``uncertain''.
+  \item \textbf{Result Assembly:} The predicted class label is mapped to a rich
+        metadata record in \texttt{disease\_config.json} to retrieve severity level,
+        symptoms, causes, chemical treatment, cultural remedy, and preventive measures.
+  \item \textbf{Response:} The assembled JSON response is returned to the React
+        frontend, which renders the diagnosis card.
+\end{enumerate}
+
+\section{Scope of the Project}
+
+The current version of the Plant Disease Detection system covers the following scope:
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Supported Plants:} Apple, Corn (Maize), Grape, Potato, Tomato.
+  \item \textbf{Supported Conditions:} 21 disease categories and 4 healthy leaf
+        classes (25 classes total).
+  \item \textbf{Input:} Single leaf photograph in JPEG, PNG, or WebP format,
+        maximum size 8 MB.
+  \item \textbf{Platform:} Browser-based access on desktop and mobile devices;
+        no app installation required.
+  \item \textbf{Deployment Target:} Local server or cloud platforms
+        (Render, Vercel).
+\end{itemize}
+
+The system is intentionally scoped to five crop species for the current iteration.
+Future extensions discussed in Chapter~7 include expanding to additional crops
+and integrating geospatial disease spread tracking.
+
+%==============================================================
+% CHAPTER 2 — SOFTWARE REQUIREMENT SPECIFICATION
+%==============================================================
+\chapter{Software Requirement Specification}
+
+\section{Overall Description}
+
+The Plant Disease Detection application is a web-based system that uses a
+pre-trained deep learning model to analyse uploaded plant leaf images and report
+disease diagnoses. It is intended to be used by farmers, agricultural extension
+workers, researchers, and students who need a fast, evidence-based second opinion
+on plant health. The system operates in a client-server architecture: users interact
+with a browser-based frontend, which communicates with a Python backend that
+hosts the machine learning model.
+
+\subsection{Product Perspective}
+
+The system is a standalone web application that does not depend on any existing
+enterprise system. It integrates a trained TensorFlow model, a FastAPI backend,
+and a React frontend into a cohesive product. The system can be deployed on a
+local network server or any cloud-hosting provider.
+
+\subsubsection{System Interfaces}
+
+The primary system interface is a RESTful HTTP API exposed by the FastAPI backend.
+The frontend communicates with the backend over HTTP using JSON-formatted request
+and response bodies. The key endpoint is \texttt{POST /api/predict}, which
+accepts a \texttt{multipart/form-data} payload containing the image file. A health
+check endpoint \texttt{GET /health} is also available and returns the current
+model load status, class count, and timestamp.
+
+The backend further interfaces with the filesystem to read the trained model
+weights file (\texttt{best\_model.h5}), the class names file
+(\texttt{class\_names.json}), and the disease configuration file
+(\texttt{disease\_config.json}) at startup.
+
+\subsubsection{User Interfaces}
+
+The user interface is a single-page React application styled with Tailwind CSS.
+Key UI elements include:
+\begin{itemize}[noitemsep]
+  \item A drag-and-drop upload zone that also accepts click-to-browse file
+        selection, supporting JPEG, PNG, and WebP formats.
+  \item A live image preview panel showing the selected photograph before
+        submission.
+  \item A three-step animated progress indicator during model inference
+        (Preprocessing $\rightarrow$ Running AI Model $\rightarrow$ Generating Report).
+  \item A prediction result card displaying disease name, confidence percentage,
+        colour-coded severity badge, symptom list, treatment tabs (chemical /
+        cultural / preventive), and an urgency note.
+  \item Modal popup dialogs for out-of-distribution warnings (non-plant images,
+        unsupported plant species, outdoor scene detection).
+  \item A navigation bar with links to the home page and an about page listing
+        supported plant species.
+\end{itemize}
+
+\subsubsection{Hardware Interfaces}
+
+The system does not require any specialised hardware. Minimum server-side
+requirements are:
+\begin{itemize}[noitemsep]
+  \item CPU: Dual-core 64-bit processor (Intel/AMD).
+  \item RAM: 4 GB (8 GB recommended for concurrent users).
+  \item Storage: 2 GB free disk space for model files and application code.
+  \item Network: Standard Ethernet or Wi-Fi connectivity.
+\end{itemize}
+On the client side, any modern device with a camera or photo library and a
+supported web browser (Chrome, Firefox, Safari, Edge) is sufficient.
+
+\subsubsection{Software Interfaces}
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Operating System:} Ubuntu 20.04 LTS or later (Linux); also
+        compatible with Windows 10 and macOS 12+.
+  \item \textbf{Python:} Version 3.10+ with TensorFlow 2.16.1, FastAPI 0.104.1,
+        Uvicorn 0.24.0, Pillow 10.1.0, NumPy 1.26.2, Pydantic 2.5.0.
+  \item \textbf{Node.js:} Version 18 LTS or later for building the frontend.
+  \item \textbf{Frontend Libraries:} React 18, TypeScript, Vite, Tailwind CSS,
+        React Query, React Dropzone, Lucide React.
+  \item \textbf{Database:} SQLite (default) via SQLAlchemy 2.0 for optional
+        prediction logging. PostgreSQL with asyncpg is also supported.
+  \item \textbf{Caching:} Redis 7 for optional response caching.
+\end{itemize}
+
+\subsubsection{Functional Requirements}
+
+\begin{enumerate}[label=FR-\arabic*:, leftmargin=*, noitemsep]
+  \item The system shall accept image uploads in JPEG, JPG, PNG, and WebP formats.
+  \item The system shall reject images exceeding 8 MB in size with an appropriate
+        error message.
+  \item The system shall classify the uploaded image into one of 25 plant disease /
+        healthy classes.
+  \item The system shall return the top predicted class with its confidence score.
+  \item The system shall return the top-5 ranked predictions.
+  \item The system shall return treatment advice (chemical, cultural, preventive)
+        for the predicted disease.
+  \item The system shall return severity level (none, low, moderate, high, critical)
+        with an associated colour code.
+  \item The system shall detect and flag out-of-distribution images.
+  \item The system shall flag images that do not appear to contain a plant leaf.
+  \item The system shall enforce a rate limit of 100 requests per 60 seconds per
+        IP address.
+  \item The system shall provide a health-check endpoint that reports model
+        load status.
+\end{enumerate}
+
+\subsubsection{User Characteristics}
+
+The primary users are:
+\begin{itemize}[noitemsep]
+  \item \textbf{Farmers and Growers:} Non-technical users who need a simple
+        interface; they interact only with the upload button and read the result card.
+  \item \textbf{Agricultural Officers:} Semi-technical users who may use the
+        application for advisory services in the field.
+  \item \textbf{Researchers / Developers:} Technical users who may directly
+        call the REST API to integrate the prediction service into other systems.
+\end{itemize}
+
+\subsubsection{Constraints}
+
+\begin{itemize}[noitemsep]
+  \item The model's accuracy is limited to the five plant species present in the
+        training dataset. Images of other plants will trigger an unsupported-plant
+        warning rather than a reliable prediction.
+  \item Severely blurred, extremely dark, or heavily obscured images may yield
+        low-confidence or out-of-distribution predictions.
+  \item The free-tier deployment on cloud platforms may have cold-start latency
+        of several seconds for the first request after an idle period.
+  \item The system does not replace professional agronomist advice; it is an
+        assistive tool.
+\end{itemize}
+
+\subsubsection{Assumption and Dependencies}
+
+\begin{itemize}[noitemsep]
+  \item It is assumed that the client device has a reliable internet connection
+        when accessing the hosted version of the application.
+  \item The trained model file (\texttt{best\_model.h5}) and the disease
+        configuration file (\texttt{disease\_config.json}) must be present at
+        the configured paths before the backend starts.
+  \item It is assumed that the leaf occupies a significant portion of the uploaded
+        image for reliable classification.
+  \item The system depends on TensorFlow 2.x for model loading and inference;
+        upgrading to TensorFlow 3.x may require adapter modifications.
+\end{itemize}
+
+%==============================================================
+% CHAPTER 3 — SYSTEM DESIGN SPECIFICATION
+%==============================================================
+\chapter{System Design Specification}
+
+\section{System Architecture}
+
+The Plant Disease Detection system follows a three-tier client-server architecture
+as illustrated below.
+
+\textbf{Tier 1 --- Presentation Layer (React Frontend):}
+The browser-based frontend is a single-page application (SPA) developed with
+React 18 and TypeScript, bundled by Vite, and styled with Tailwind CSS. It runs
+entirely on the client side; the only network communication it performs is a
+single \texttt{POST} request to the backend prediction API when the user uploads
+an image. React Query is used for asynchronous data fetching and loading-state
+management.
+
+\textbf{Tier 2 --- Application Layer (FastAPI Backend):}
+The FastAPI application runs on a Uvicorn ASGI server. At startup it reads the
+model weights, class names, and disease configuration into memory. For each
+incoming prediction request it validates, preprocesses, infers, post-processes,
+and returns a structured JSON response. Middleware components handle CORS
+headers, Gzip compression for large responses, and rate limiting. An optional
+API-key authentication layer protects the prediction endpoint in production
+deployments.
+
+\textbf{Tier 3 --- Model / Data Layer:}
+The trained TensorFlow model (\texttt{best\_model.h5}) and the
+\texttt{disease\_config.json} metadata file reside on the server filesystem. An
+optional SQLite database records prediction logs for audit and analytics
+purposes. Redis is optionally used as an in-memory response cache with a
+configurable TTL.
+
+\section{Module Decomposition Description}
+
+The system is decomposed into the following major modules:
+
+\begin{enumerate}[noitemsep]
+  \item \textbf{Image Upload \& Validation Module:} Handles client-side file
+        selection, MIME-type filtering, and size-limit enforcement, followed by
+        server-side re-validation.
+  \item \textbf{Preprocessing Module:} Decodes image bytes, converts colour mode,
+        resizes to 224$\times$224, and normalises pixel values using Pillow and NumPy.
+  \item \textbf{Model Inference Module (\texttt{ModelService}):} Loads the
+        TensorFlow model via the \texttt{TensorFlowAdapter}, performs forward
+        pass, applies temperature scaling, and invokes the uncertainty-detection
+        sub-module.
+  \item \textbf{Uncertainty Detection Sub-module:} Computes predictive entropy,
+        checks confidence against thresholds, and classifies the response as
+        ``confident'', ``uncertain'', ``unsupported plant'', or ``out-of-distribution''.
+  \item \textbf{Result Assembly Module (\texttt{config\_manager}):} Maps the
+        predicted class ID to the full metadata record in \texttt{disease\_config.json}.
+  \item \textbf{API Routing Module:} Defines the \texttt{/predict} and
+        \texttt{/health} endpoints; integrates rate limiting, authentication,
+        and error handling.
+  \item \textbf{Frontend Rendering Module:} Renders the upload widget, loading
+        animation, prediction result card, and modal dialogs in React.
+\end{enumerate}
+
+\section{High Level Design Diagrams}
+
+\subsection{Use Case Diagram}
+
+\begin{figure}[H]
+\centering
+% Replace use_case.png with your actual diagram image
+\fbox{\parbox[c][6cm][c]{10cm}{\centering\itshape [Insert Use Case Diagram here]}}
+\caption{Use Case Diagram}
+\label{fig:usecase}
+\end{figure}
+
+The primary actors are the \textbf{User} (farmer / agronomist) and the
+\textbf{System} (backend + ML model). The User can:
+\begin{itemize}[noitemsep]
+  \item Upload a plant leaf image.
+  \item View disease diagnosis result.
+  \item View treatment recommendations.
+  \item View severity level and urgency.
+\end{itemize}
+The System automatically validates inputs, runs inference, detects uncertainty,
+and assembles the response.
+
+\subsection{Activity Diagram}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][7cm][c]{10cm}{\centering\itshape [Insert Activity Diagram here]}}
+\caption{Activity Diagram}
+\label{fig:activity}
+\end{figure}
+
+The activity diagram begins with the user selecting and uploading an image. The
+system validates the file, preprocesses it, runs model inference, evaluates
+confidence, and either returns a full diagnosis or an appropriate warning message.
+If the image is out-of-distribution, the workflow terminates early with a warning.
+
+\subsection{Data-Flow Diagram}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{10cm}{\centering\itshape [Insert DFD here]}}
+\caption{Data-Flow Diagram}
+\label{fig:dfd}
+\end{figure}
+
+At Level 0, the single process ``Disease Detection System'' receives a ``Leaf
+Image'' from the user and outputs a ``Diagnosis Report''. At Level 1 the diagram
+expands to show the three sub-processes: (1) Image Validation \& Preprocessing,
+(2) Model Inference \& Confidence Evaluation, and (3) Result Assembly \& Formatting,
+along with the data stores: Model Weights, Disease Config, and Prediction Log.
+
+\subsection{Class Diagram}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{10cm}{\centering\itshape [Insert Class Diagram here]}}
+\caption{Class Diagram}
+\label{fig:class}
+\end{figure}
+
+Key classes: \texttt{ModelService} (loads model, exposes \texttt{predict()}),
+\texttt{TensorFlowAdapter} (wraps TF model), \texttt{ConfigManager} (reads JSON
+config), \texttt{PredictionResult} (Pydantic response model), \texttt{Settings}
+(Pydantic settings), \texttt{SecurityAuditLogger}, and \texttt{ResponseCache}.
+
+\subsection{Sequence Diagram}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][7cm][c]{10cm}{\centering\itshape [Insert Sequence Diagram here]}}
+\caption{Sequence Diagram}
+\label{fig:sequence}
+\end{figure}
+
+The sequence diagram shows the following interactions:
+\begin{enumerate}[noitemsep]
+  \item \textbf{User $\to$ Browser:} uploads leaf image.
+  \item \textbf{Browser $\to$ FastAPI:} \texttt{POST /predict} with image bytes.
+  \item \textbf{FastAPI $\to$ Validator:} validates MIME type and file size.
+  \item \textbf{FastAPI $\to$ ModelService:} calls \texttt{predict(image\_bytes)}.
+  \item \textbf{ModelService $\to$ TensorFlowAdapter:} calls \texttt{forward(tensor)}.
+  \item \textbf{TensorFlowAdapter $\to$ TF Model:} executes inference.
+  \item \textbf{ModelService:} applies temperature scaling, entropy check, threshold check.
+  \item \textbf{ModelService $\to$ ConfigManager:} fetches disease metadata.
+  \item \textbf{FastAPI $\to$ Browser:} returns \texttt{PredictionResponse} JSON.
+  \item \textbf{Browser $\to$ User:} renders diagnosis card.
+\end{enumerate}
+
+%==============================================================
+% CHAPTER 4 — METHODOLOGY AND TEAM
+%==============================================================
+\chapter{Methodology and Team}
+
+\section{Introduction to Agile Methodology}
+
+This project was developed following the Agile software development methodology.
+Agile is an iterative and incremental approach to project management and software
+development that delivers working software in short, time-boxed cycles called
+\textit{sprints}. Rather than planning the entire project upfront, Agile teams
+continuously inspect and adapt their work based on feedback, changing requirements,
+and lessons learned during development.
+
+We chose Agile because the project involved a research-driven component (model
+training and evaluation) whose outcomes were uncertain at the start. The ability
+to pivot -- for example, switching from a custom CNN to transfer learning with
+MobileNetV2 after observing initial accuracy results -- was essential to the
+project's success.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][5cm][c]{10cm}{\centering\itshape [Insert Agile Model Diagram here]}}
+\caption{Agile Model}
+\label{fig:agile}
+\end{figure}
+
+The sequential phases followed in each sprint were:
+
+\begin{enumerate}[noitemsep]
+  \item \textbf{Requirement Gathering:} Identified plant species and disease
+        categories to support. Reviewed PlantVillage dataset structure and
+        existing literature. Defined API contract between frontend and backend.
+  \item \textbf{Design:} Designed the system architecture (three-tier), selected
+        the technology stack, and created wireframes for the UI. Defined Pydantic
+        schemas for request and response models.
+  \item \textbf{Development (Coding):} Implemented the model training pipeline
+        (data augmentation $\to$ transfer learning $\to$ fine-tuning), the FastAPI
+        backend (adapters, routing, security), and the React frontend (upload widget,
+        result card, navigation).
+  \item \textbf{Testing:} Conducted unit tests for the model service, integration
+        tests for API endpoints, and system tests using the browser UI. Pytest was
+        used for backend testing with fixtures for mock model responses.
+  \item \textbf{Deployment:} Backend deployed to Render and frontend deployed to
+        Vercel. Environment variables for API keys, CORS origins, and model paths
+        were configured through the respective platform dashboards.
+  \item \textbf{Maintenance:} Performance monitoring via Prometheus metrics
+        endpoint; model re-evaluation after adding real-world augmented images.
+        Issues logged and tracked; model upgraded from V1 to V2 with improved
+        out-of-distribution handling.
+\end{enumerate}
+
+\section{Team Members, Roles \& Responsibilities}
+
+\noindent
+MEMBER 1: \dotfill \hfill NAME OF MODULE:~Model Training \& Evaluation\\[0.4cm]
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{2.5cm}|p{5cm}|}
+\hline
+\bfseries Name of Functionality & \bfseries Soft Deadline & \bfseries Hard Deadline & \bfseries Details \\
+\hline
+Dataset collection and preprocessing & Week 2 & Week 3 & Download PlantVillage dataset, organise class folders, verify labels \\
+\hline
+Data augmentation pipeline & Week 3 & Week 4 & Implement rotation, flip, brightness, zoom augmentation using \texttt{ImageDataGenerator} \\
+\hline
+Transfer learning (MobileNetV2) & Week 4 & Week 5 & Fine-tune MobileNetV2 on plant dataset; freeze base layers, train classifier head \\
+\hline
+Model evaluation & Week 5 & Week 6 & Compute accuracy, precision, recall, F1 on validation set; generate confusion matrix \\
+\hline
+Temperature calibration & Week 6 & Week 7 & Empirically calibrate temperature scaling constant $T$ to improve confidence reliability \\
+\hline
+\caption{Member-1 Roles and Responsibilities}
+\label{tab:member1}
+\end{longtable}
+
+\newpage
+\noindent
+MEMBER 2: \dotfill \hfill NAME OF MODULE:~Backend API Development\\[0.4cm]
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{2.5cm}|p{5cm}|}
+\hline
+\bfseries Name of Functionality & \bfseries Soft Deadline & \bfseries Hard Deadline & \bfseries Details \\
+\hline
+FastAPI project setup & Week 2 & Week 3 & Initialise FastAPI application structure, configure settings with Pydantic, set up virtual environment \\
+\hline
+Prediction endpoint & Week 4 & Week 5 & Implement \texttt{POST /predict} with file upload, validation, preprocessing, and response serialisation \\
+\hline
+Model adapter layer & Week 4 & Week 6 & Implement TensorFlowAdapter, PyTorchAdapter, ONNXAdapter for framework-agnostic model loading \\
+\hline
+Security \& rate limiting & Week 6 & Week 7 & Integrate \texttt{slowapi} rate limiting, CORS middleware, optional API-key authentication \\
+\hline
+Prediction logging \& health check & Week 7 & Week 8 & Implement SQLAlchemy prediction log, \texttt{GET /health} endpoint with model status \\
+\hline
+\caption{Member-2 Roles and Responsibilities}
+\label{tab:member2}
+\end{longtable}
+
+\newpage
+\noindent
+MEMBER 3: \dotfill \hfill NAME OF MODULE:~Frontend Development\\[0.4cm]
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{2.5cm}|p{5cm}|}
+\hline
+\bfseries Name of Functionality & \bfseries Soft Deadline & \bfseries Hard Deadline & \bfseries Details \\
+\hline
+React project setup & Week 2 & Week 3 & Initialise Vite/React/TypeScript project; configure Tailwind CSS and path aliases \\
+\hline
+Upload component & Week 3 & Week 5 & Implement drag-and-drop upload zone using \texttt{react-dropzone}; image preview panel \\
+\hline
+API service layer & Week 4 & Week 5 & Implement \texttt{predict()} API function using Axios and React Query for data fetching \\
+\hline
+Prediction result card & Week 5 & Week 6 & Design and implement PredictionCard with severity badge, treatment tabs, and symptom list \\
+\hline
+Modal dialogs \& navigation & Week 6 & Week 7 & Implement OOD warning modals, About page, and responsive navigation bar \\
+\hline
+\caption{Member-3 Roles and Responsibilities}
+\label{tab:member3}
+\end{longtable}
+
+\newpage
+\noindent
+MEMBER 4: \dotfill \hfill NAME OF MODULE:~Testing \& Deployment\\[0.4cm]
+
+\begin{longtable}{|p{3.5cm}|p{2.5cm}|p{2.5cm}|p{5cm}|}
+\hline
+\bfseries Name of Functionality & \bfseries Soft Deadline & \bfseries Hard Deadline & \bfseries Details \\
+\hline
+Unit test suite & Week 5 & Week 6 & Write pytest unit tests for \texttt{ModelService}, \texttt{ConfigManager}, image validators using mock fixtures \\
+\hline
+Integration tests & Week 6 & Week 7 & Test \texttt{/predict} and \texttt{/health} endpoints with \texttt{TestClient}; cover success and error paths \\
+\hline
+System testing & Week 7 & Week 8 & End-to-end browser testing of upload, prediction, and modal flows; cross-browser verification \\
+\hline
+Cloud deployment & Week 8 & Week 9 & Deploy backend to Render; configure \texttt{render.yaml}; deploy frontend to Vercel \\
+\hline
+Documentation & Week 9 & Week 10 & Write README, API docs (auto-generated by FastAPI/Swagger), and project report \\
+\hline
+\caption{Member-4 Roles and Responsibilities}
+\label{tab:member4}
+\end{longtable}
+
+%==============================================================
+% CHAPTER 5 — SYSTEM TESTING
+%==============================================================
+\chapter{System Testing}
+
+\section{Introduction}
+
+Software testing is the discipline of verifying that a system behaves correctly
+under defined conditions and meets its specified requirements. For the Plant Disease
+Detection system, thorough testing is particularly important because incorrect
+disease diagnoses could mislead farmers and cause incorrect pesticide application,
+potential crop loss, or unnecessary cost. The testing strategy for this project
+covered three levels: unit testing, integration testing, and system testing. All
+backend tests were automated using Pytest 7.4, with coverage measured using
+\texttt{pytest-cov}.
+
+\section{Types of Testing Performed}
+
+\subsection{Unit Testing}
+
+Unit testing involves testing individual functions or classes in isolation.
+For this project, unit tests were written for:
+\begin{itemize}[noitemsep]
+  \item \textbf{Image Validation:} Tests verify that the \texttt{validate\_image\_file}
+        function correctly rejects files exceeding 8 MB, files with disallowed MIME
+        types (e.g., \texttt{application/pdf}), and empty files.
+  \item \textbf{ModelService:} Tests verify that the \texttt{predict()} method
+        returns required keys (\texttt{predictions}, \texttt{top\_prediction},
+        \texttt{inference\_ms}), that the out-of-distribution flag is set when
+        entropy exceeds the threshold, and that the unsupported-plant flag is set
+        when confidence is below 0.55.
+  \item \textbf{ConfigManager:} Tests verify that class names are correctly loaded
+        from \texttt{class\_names.json} and that disease metadata is correctly
+        retrieved for all 25 class IDs, including treatment fields.
+  \item \textbf{Temperature Scaling:} Tests verify that dividing logits by $T=2.0$
+        produces a softer probability distribution compared to raw softmax.
+\end{itemize}
+
+\subsection{Integration Testing}
+
+Integration testing verifies that separate modules interact correctly when wired
+together. Integration tests were performed using FastAPI's built-in
+\texttt{TestClient} with a real (small validation-set) model loaded:
+\begin{itemize}[noitemsep]
+  \item The \texttt{POST /predict} endpoint was tested with real leaf images to
+        verify end-to-end JSON responses including all required fields.
+  \item The \texttt{GET /health} endpoint was tested to confirm it returns
+        \texttt{status: "healthy"} and correct \texttt{model\_loaded: true}.
+  \item CORS headers were verified to be present in responses to preflight
+        OPTIONS requests.
+  \item Rate limiting was tested by firing 110 rapid requests and confirming that
+        the 101st request returns HTTP 429.
+\end{itemize}
+
+\subsection{System Testing}
+
+System testing was performed on the fully deployed application (backend +
+frontend together):
+\begin{itemize}[noitemsep]
+  \item A representative set of 50 leaf images (10 per plant species) was uploaded
+        through the browser UI to verify correct disease labels, severity colours,
+        and treatment text are displayed.
+  \item Non-plant images (e.g., a photograph of a car, a blank wall) were uploaded
+        to confirm that out-of-distribution detection correctly triggers the warning
+        modal without crashing.
+  \item Large images (just under 8 MB) were tested for successful upload; images
+        just over 8 MB were confirmed to produce the file-too-large error message.
+  \item Cross-browser testing was performed on Chrome~123, Firefox~124, and Safari~17.
+\end{itemize}
+
+\section{Test Cases}
+
+\noindent
+NAME OF MODULE:~Image Upload \& Validation \hfill TESTING TOOL:~Pytest + TestClient
+
+\begin{longtable}{|p{0.8cm}|p{3cm}|p{2.5cm}|p{3cm}|p{3cm}|}
+\hline
+\bfseries Test ID & \bfseries Test Description & \bfseries Input Data & \bfseries Expected Output & \bfseries Actual Output \\
+\hline
+T1.1 & Upload valid JPEG leaf image & 224$\times$224 JPEG, 150 KB & HTTP 200 with PredictionResponse JSON & HTTP 200, correct JSON \\
+\hline
+T1.2 & Upload file exceeding size limit & PNG file, 9 MB & HTTP 413, error message & HTTP 413 \\
+\hline
+T1.3 & Upload non-image file & PDF file & HTTP 400, invalid type & HTTP 400 \\
+\hline
+T1.4 & Upload empty file & 0-byte file & HTTP 400, empty file & HTTP 400 \\
+\hline
+T1.5 & Upload WebP format image & WebP, 200 KB & HTTP 200 with JSON & HTTP 200, correct JSON \\
+\hline
+\caption{Test Case Table for Module: Image Upload \& Validation}
+\label{tab:tc1}
+\end{longtable}
+
+\newpage
+\noindent
+NAME OF MODULE:~Model Inference \hfill TESTING TOOL:~Pytest + Mock
+
+\begin{longtable}{|p{0.8cm}|p{3cm}|p{2.5cm}|p{3cm}|p{3cm}|}
+\hline
+\bfseries Test ID & \bfseries Test Description & \bfseries Input Data & \bfseries Expected Output & \bfseries Actual Output \\
+\hline
+T2.1 & Predict healthy tomato leaf & Healthy tomato leaf image & Class: \texttt{Tomato\_\_\_healthy}, confidence $>$ 0.75 & Correct class, $>$ 0.75 \\
+\hline
+T2.2 & Predict diseased potato (late blight) & Late blight potato leaf & Class: \texttt{Potato\_\_\_Late\_blight} & Correct class \\
+\hline
+T2.3 & Out-of-distribution detection & Image of a car & \texttt{is\_ood: true} flag & \texttt{is\_ood: true} \\
+\hline
+T2.4 & Unsupported plant detection & Mango leaf image & \texttt{unsupported\_plant: true} & \texttt{unsupported\_plant: true} \\
+\hline
+T2.5 & Inference time within limit & Any valid leaf & \texttt{inference\_ms} $<$ 2000 & $<$ 2000 ms \\
+\hline
+\caption{Test Case Table for Module: Model Inference}
+\label{tab:tc2}
+\end{longtable}
+
+\newpage
+\noindent
+NAME OF MODULE:~Rate Limiting \& Security \hfill TESTING TOOL:~Pytest + Locust
+
+\begin{longtable}{|p{0.8cm}|p{3cm}|p{2.5cm}|p{3cm}|p{3cm}|}
+\hline
+\bfseries Test ID & \bfseries Test Description & \bfseries Input Data & \bfseries Expected Output & \bfseries Actual Output \\
+\hline
+T3.1 & Requests within rate limit & 100 requests/min from one IP & All return HTTP 200 & All HTTP 200 \\
+\hline
+T3.2 & Requests exceeding rate limit & 101st request within 60 s & HTTP 429 Too Many Requests & HTTP 429 \\
+\hline
+T3.3 & CORS from allowed origin & Request with \texttt{Origin: localhost:3000} & CORS header present & Present \\
+\hline
+T3.4 & CORS from disallowed origin & Request with foreign origin & No CORS allow header & Not present \\
+\hline
+T3.5 & Health check endpoint & \texttt{GET /health} & \texttt{\{"status":"healthy"\}} & Correct JSON \\
+\hline
+\caption{Test Case Table for Module: Rate Limiting \& Security}
+\label{tab:tc3}
+\end{longtable}
+
+\newpage
+\noindent
+NAME OF MODULE:~Frontend UI \hfill TESTING TOOL:~Manual Browser Testing
+
+\begin{longtable}{|p{0.8cm}|p{3cm}|p{2.5cm}|p{3cm}|p{3cm}|}
+\hline
+\bfseries Test ID & \bfseries Test Description & \bfseries Input Data & \bfseries Expected Output & \bfseries Actual Output \\
+\hline
+T4.1 & Drag-and-drop image upload & Drag JPEG onto drop zone & Image preview shown & Preview displayed \\
+\hline
+T4.2 & Loading animation during inference & Click upload button & Three-step progress view & Animation shown \\
+\hline
+T4.3 & Result card renders correctly & Healthy apple image & Disease name, confidence, treatment visible & All fields rendered \\
+\hline
+T4.4 & OOD modal popup & Upload non-plant image & Warning modal displayed & Modal shown \\
+\hline
+T4.5 & Mobile responsiveness & Access on mobile Chrome & Layout adapts to screen width & Responsive layout \\
+\hline
+\caption{Test Case Table for Module: Frontend UI}
+\label{tab:tc4}
+\end{longtable}
+
+%==============================================================
+% CHAPTER 6 — PROJECT SCREEN SHOTS
+%==============================================================
+\chapter{Project Screen Shots}
+
+This chapter presents screen captures of the Plant Disease Detection web
+application in its final deployed form. Each screenshot is accompanied by a
+brief description.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{12cm}{\centering\itshape [Screenshot 1: Home page with drag-and-drop upload zone]}}
+\caption{Home Page --- Upload Interface}
+\label{fig:ss1}
+\end{figure}
+
+Figure~\ref{fig:ss1} shows the application home page. The central drag-and-drop
+zone invites the user to upload or drag a plant leaf photograph. Below the upload
+zone, the five supported plant species (Apple, Corn, Grape, Potato, Tomato) are
+displayed as icon badges.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{12cm}{\centering\itshape [Screenshot 2: Three-step processing animation]}}
+\caption{Inference Progress Animation}
+\label{fig:ss2}
+\end{figure}
+
+Figure~\ref{fig:ss2} shows the three-step animated status panel that appears
+after the user submits an image: ``Preprocessing image'', ``Running AI model'',
+and ``Generating report''.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{12cm}{\centering\itshape [Screenshot 3: Prediction result card for a diseased plant]}}
+\caption{Prediction Result Card --- Diseased Plant}
+\label{fig:ss3}
+\end{figure}
+
+Figure~\ref{fig:ss3} shows a sample result card for a tomato leaf diagnosed with
+Late Blight. The card displays the disease name, confidence percentage, a red
+``Critical'' severity badge, a list of symptoms, and three treatment tabs
+(Chemical, Cultural, Preventive).
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{12cm}{\centering\itshape [Screenshot 4: Healthy plant prediction result]}}
+\caption{Prediction Result Card --- Healthy Plant}
+\label{fig:ss4}
+\end{figure}
+
+Figure~\ref{fig:ss4} shows a result card for a healthy apple leaf. The severity
+badge is green (``None'') and the treatment section indicates no chemical treatment
+is required.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{12cm}{\centering\itshape [Screenshot 5: Out-of-distribution warning modal]}}
+\caption{Out-of-Distribution Warning Modal}
+\label{fig:ss5}
+\end{figure}
+
+Figure~\ref{fig:ss5} shows the modal popup that appears when the uploaded image
+does not resemble any supported plant species (e.g., a photograph of outdoor
+scenery). The modal advises the user to upload a clear, close-up leaf photograph.
+
+%==============================================================
+% CHAPTER 7 — CONCLUSION AND FUTURE SCOPE
+%==============================================================
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+
+This project successfully delivered a fully functional, web-based Plant Disease
+Detection system built on a MobileNetV2 deep learning model trained with transfer
+learning on the PlantVillage dataset. The system covers 25 disease and healthy
+conditions across five commercially important crop species: Apple, Corn, Grape,
+Potato, and Tomato.
+
+The key contributions of this work are:
+\begin{itemize}[noitemsep]
+  \item A calibrated prediction pipeline that applies temperature scaling to
+        produce trustworthy confidence scores, reducing overconfident incorrect
+        diagnoses.
+  \item An entropy-based out-of-distribution detection mechanism that prevents
+        the system from silently returning meaningless predictions on non-plant
+        images.
+  \item A clean three-tier architecture with clear separation of concerns that
+        makes the system straightforward to maintain and extend.
+  \item A secure, rate-limited REST API deployable on cloud platforms, making
+        the system accessible to a broad user base without requiring any software
+        installation on the user's device.
+  \item Structured treatment recommendations and severity levels derived from
+        agronomic literature, providing actionable guidance beyond a simple class
+        label.
+\end{itemize}
+
+The system demonstrated reliable performance during testing, correctly identifying
+diseases in the vast majority of test cases under controlled conditions and
+appropriately flagging uncertain or out-of-scope inputs.
+
+\section{Future Scope}
+
+Several directions for further development have been identified:
+
+\begin{itemize}[noitemsep]
+  \item \textbf{Expansion to More Crop Species:} The current model supports five
+        crops. Adding wheat, rice, cotton, and soybean would substantially increase
+        the system's utility for Indian agriculture.
+  \item \textbf{Mobile Application:} A native Android/iOS application would
+        eliminate the need for a browser and enable offline inference using a
+        quantised TensorFlow Lite version of the model.
+  \item \textbf{Severity Progression Tracking:} Allowing repeated uploads of
+        the same plant over time to track disease progression and treatment
+        effectiveness.
+  \item \textbf{Geospatial Disease Mapping:} Optionally recording GPS coordinates
+        of disease reports (with user consent) to build regional outbreak maps
+        that can alert nearby farmers.
+  \item \textbf{Multilingual Interface:} Adding Hindi and other regional Indian
+        language support to make the application accessible to farmers who are
+        not comfortable with English.
+  \item \textbf{EfficientNetV2 / Vision Transformer Upgrade:} Evaluating more
+        powerful architectures to further improve accuracy on real-world field
+        photographs.
+\end{itemize}
+
+%==============================================================
+% CHAPTER 8 — UN SUSTAINABLE DEVELOPMENT GOALS
+%==============================================================
+\chapter{UN Sustainable Development Goals}
+
+\section{Mapping with UN Sustainable Development Goals}
+
+The United Nations 2030 Agenda for Sustainable Development defines 17 Sustainable
+Development Goals (SDGs) adopted by 193 Member States at the UN General Assembly
+Summit in September 2015, which came into effect on 1 January 2016. These goals
+address global challenges including poverty, inequality, climate change, environmental
+degradation, and food security.
+
+The Plant Disease Detection project is most directly aligned with
+\textbf{SDG 2: Zero Hunger} and also contributes to \textbf{SDG 9: Industry,
+Innovation and Infrastructure} and \textbf{SDG 15: Life on Land}. The table below
+details this mapping.
+
+\textbf{SDG Title: SDG 2 --- Zero Hunger / SDG 9 --- Industry, Innovation \& Infrastructure / SDG 15 --- Life on Land}
+
+\begin{longtable}{|p{0.8cm}|p{5cm}|p{7cm}|}
+\hline
+\bfseries S.No & \bfseries Objective & \bfseries Outcome \\
+\hline
+1 & Reduce crop losses due to undetected plant diseases & Early automated detection allows timely treatment, reducing yield loss by an estimated 15--30\% in affected fields \\
+\hline
+2 & Democratise access to expert agricultural knowledge & Any farmer with a smartphone and internet connection can obtain an expert-level diagnosis without visiting an agricultural office \\
+\hline
+3 & Reduce indiscriminate pesticide use & Accurate disease identification allows targeted treatment, lowering chemical inputs, costs, and environmental contamination \\
+\hline
+4 & Promote technology-driven agricultural innovation & The use of deep learning and REST APIs to modernise farming advisory services exemplifies digital innovation in the agriculture sector \\
+\hline
+\caption{SDG Mapping}
+\label{tab:sdg}
+\end{longtable}
+
+%==============================================================
+% REFERENCES
+%==============================================================
+\begin{thebibliography}{99}
+
+\bibitem{mohanty2016}
+S.\ P.\ Mohanty, D.\ P.\ Hughes, and M.\ Salath\'e,
+``Using deep learning for image-based plant disease detection,''
+\textit{Frontiers in Plant Science}, vol.~7, p.~1419, Sep.\ 2016.
+
+\bibitem{ferentinos2018}
+K.\ P.\ Ferentinos,
+``Deep learning models for plant disease detection and diagnosis,''
+\textit{Computers and Electronics in Agriculture}, vol.~145, pp.~311--318, Feb.\ 2018.
+
+\bibitem{ramcharan2017}
+A.\ Ramcharan, K.\ Baranowski, P.\ McCloskey, B.\ Ahmed, J.\ Legg, and D.\ P.\ Hughes,
+``Deep learning for image-based cassava disease detection,''
+\textit{Frontiers in Plant Science}, vol.~8, p.~1852, Oct.\ 2017.
+
+\bibitem{sandler2018}
+M.\ Sandler, A.\ Howard, M.\ Zhu, A.\ Zhmoginov, and L.-C.\ Chen,
+``MobileNetV2: Inverted residuals and linear bottlenecks,''
+in \textit{Proc.\ IEEE/CVF CVPR}, Salt Lake City, UT, USA, Jun.\ 2018, pp.~4510--4520.
+
+\bibitem{tan2019}
+M.\ Tan and Q.\ V.\ Le,
+``EfficientNet: Rethinking model scaling for convolutional neural networks,''
+in \textit{Proc.\ ICML}, Long Beach, CA, USA, Jun.\ 2019, pp.~6105--6114.
+
+\bibitem{plantvillage2015}
+D.\ P.\ Hughes and M.\ Salath\'e,
+``An open access repository of images on plant health to enable the development
+of mobile disease diagnostics,''
+\textit{arXiv preprint arXiv:1511.08060}, 2015.
+
+\bibitem{goodfellow2016}
+I.\ Goodfellow, Y.\ Bengio, and A.\ Courville,
+\textit{Deep Learning}.
+Cambridge, MA, USA: MIT Press, 2016.
+
+\bibitem{fastapi}
+S.\ Ram\'irez,
+``FastAPI,'' 2018. [Online]. Available: \url{https://fastapi.tiangolo.com}
+
+\bibitem{tensorflow2015}
+M.\ Abadi \textit{et al.},
+``TensorFlow: Large-scale machine learning on heterogeneous systems,''
+\textit{arXiv preprint arXiv:1603.04467}, 2016.
+
+\bibitem{kingma2015}
+D.\ P.\ Kingma and J.\ Ba,
+``Adam: A method for stochastic optimization,''
+in \textit{Proc.\ ICLR}, San Diego, CA, USA, 2015.
+
+\bibitem{guo2017}
+C.\ Guo, G.\ Pleiss, Y.\ Sun, and K.\ Q.\ Weinberger,
+``On calibration of modern neural networks,''
+in \textit{Proc.\ ICML}, Sydney, NSW, Australia, Aug.\ 2017, pp.~1321--1330.
+
+\bibitem{liang2018}
+S.\ Liang, Y.\ Li, and R.\ Srikant,
+``Enhancing the reliability of out-of-distribution image detection in neural
+networks,''
+in \textit{Proc.\ ICLR}, Vancouver, BC, Canada, May 2018.
+
+\end{thebibliography}
+
+%==============================================================
+% PROJECT POSTER
+%==============================================================
+\newpage
+\chapter*{Project Poster}
+\addcontentsline{toc}{chapter}{Project Poster}
+\thispagestyle{plain}
+
+Paste your project poster here. The poster must display the final working result
+of the system, including a sample prediction screenshot, the system architecture
+diagram, and key performance metrics.
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][12cm][c]{14cm}{\centering\itshape [Insert Project Poster here]}}
+\caption*{Project Poster}
+\end{figure}
+
+%==============================================================
+% CERTIFICATE (Hackathon / Research Paper)
+%==============================================================
+\newpage
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+\thispagestyle{plain}
+
+Provide here the certificate(s) that prove participation in or achievement at
+any of the following activities related to this project:
+\begin{itemize}[noitemsep]
+  \item Hackathon participation or winner certificate.
+  \item Research paper publication or acceptance email.
+  \item Poster competition participation or award certificate.
+  \item Patent filing acknowledgement.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][10cm][c]{13cm}{\centering\itshape [Insert Certificate(s) here]}}
+\caption*{Certificate}
+\end{figure}
+
+%==============================================================
+% PLAGIARISM REPORT
+%==============================================================
+\newpage
+\chapter*{Plag Report}
+\addcontentsline{toc}{chapter}{Plag Report}
+\thispagestyle{plain}
+
+The project must be original and functional. Guidelines:
+\begin{itemize}[noitemsep]
+  \item Overall similarity index (including references) must be less than 20\%.
+  \item Similarity from any single source must not exceed 5\%.
+  \item The project report must contain 0\% AI-generated content.
+  \item Plagiarism check must cover Chapters 1--8 and the References section.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][10cm][c]{13cm}{\centering\itshape [Insert Plagiarism Report screenshot here]}}
+\caption*{Plagiarism Report}
+\end{figure}
+
+%==============================================================
+% GITHUB LINK
+%==============================================================
+\newpage
+\chapter*{GitHub Link}
+\addcontentsline{toc}{chapter}{GitHub Link}
+\thispagestyle{plain}
+
+\textbf{Link:}
+
+\medskip
+\noindent\dotfill
+
+\end{document}

@@ -1,0 +1,108 @@
+@startuml Sequence_Diagram
+!theme plain
+skinparam backgroundColor #FAFAFA
+skinparam sequence {
+  ArrowColor #333333
+  LifeLineBorderColor #82B366
+  ParticipantBackgroundColor #D5E8D4
+  ParticipantBorderColor #82B366
+  ActorBackgroundColor #DAE8FC
+  ActorBorderColor #6C8EBF
+  BoxBackgroundColor #FFF9C4
+  BoxBorderColor #D6B656
+}
+skinparam shadowing false
+skinparam roundcorner 8
+
+title Plant Disease Detection System — Sequence Diagram
+
+actor       "Farmer / User"    as User
+participant "Frontend\n(React)"        as FE   #DAE8FC
+participant "FastAPI\n(Backend)"       as API  #D5E8D4
+participant "Rate Limiter\n& Security" as SEC  #FFE6CC
+participant "ModelService"             as MS   #D5E8D4
+participant "BaseAdapter\n(TF/PT/ONNX)" as ADT #D5E8D4
+participant "ConfigManager"            as CFG  #FFF9C4
+database    "ML Model"                 as MDL  #E1D5E7
+
+== System Startup ==
+API  -> MS  : load_model()
+MS   -> ADT : load_model()
+ADT  -> MDL : Load weights from disk
+MDL --> ADT : Model ready
+ADT --> MS  : Adapter initialized
+MS   -> CFG : Load disease_config.json
+CFG --> MS  : 25 class definitions loaded
+MS  --> API : Model loaded ✓
+
+== Disease Prediction Request ==
+User -> FE  : Select plant image
+FE   -> FE  : Client-side format & size check
+FE   -> API : POST /api/predict\nmultipart/form-data (image file)
+
+API  -> SEC : Check rate limit (IP-based)
+alt Rate limit exceeded
+  SEC --> API : 429 — limit hit
+  API --> FE  : HTTP 429 Too Many Requests
+  FE  --> User: Show error message
+else Within limit
+  SEC --> API : OK
+end
+
+API  -> SEC : Verify API key (if configured)
+alt Invalid / missing key
+  SEC --> API : 401 Unauthorized
+  API --> FE  : HTTP 401
+  FE  --> User: Show auth error
+else Authorized
+  SEC --> API : OK
+end
+
+API  -> API : Validate MIME type & file size\n(JPEG/PNG/WebP, max 10 MB)
+alt Invalid file
+  API --> FE  : HTTP 400 Bad Request
+  FE  --> User: Show validation error
+else Valid file
+end
+
+API  -> MS  : predict(image_bytes)
+
+MS   -> ADT : preprocess_image(image_bytes)
+ADT  -> ADT : Decode bytes → PIL Image\nResize → 224×224\nNormalize pixels [0,1]
+ADT --> MS  : image_tensor [1, 224, 224, 3]
+
+MS   -> ADT : predict(image_tensor)
+ADT  -> MDL : Forward pass
+MDL --> ADT : Raw logits [1, 25]
+ADT --> MS  : logits array
+
+MS   -> MS  : Apply Temperature Scaling (T=2.0)\nCompute Softmax probabilities
+MS   -> MS  : Calculate Shannon Entropy\nentropy = −Σ p·log(p)
+
+alt Entropy > 1.8 (OOD detected)
+  MS   -> MS  : Flag as out-of-distribution
+end
+
+MS   -> MS  : Sort → Top-K predictions
+MS   -> CFG : get_disease_info(class_id)
+CFG --> MS  : symptoms, causes, treatment,\nseverity, urgency
+
+MS   -> MS  : Build PredictionResult objects
+MS  --> API : PredictionResponse dict
+
+API  -> SEC : log_event("prediction_success", details)
+API --> FE  : HTTP 200 — PredictionResponse JSON\n{predictions, severity, treatment,\n inference_ms, timestamp, ...}
+
+== Frontend Renders Results ==
+FE   -> FE  : Parse JSON response
+FE   -> FE  : Render disease name & confidence bar
+FE   -> FE  : Render severity badge (color-coded)
+FE   -> FE  : Render treatment recommendation tabs
+FE  --> User: Display full diagnosis report
+
+== Health Check (periodic) ==
+FE   -> API : GET /api/health
+API  -> MS  : is_healthy()
+MS  --> API : true / false
+API --> FE  : HealthResponse {status, model, total_classes}
+@enduml

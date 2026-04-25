@@ -1,0 +1,134 @@
+nohup: ignoring input
+
+======================================================================
+  MULTI-SOURCE REAL-WORLD DATASET DOWNLOADER
+  Sources: iNaturalist + GBIF + Flickr (CC-licensed)
+  Target : 300 real-world images per class
+  Output : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  Lab images    :   504
+  Real-world    :    84  (in Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/)
+  Need to fetch :   216
+
+  [iNaturalist] fetching up to 216 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 216 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___Common_rust_
+  Lab images    :  1192
+  Real-world    :   200  (in Corn_(maize)___Common_rust_/)
+  Need to fetch :   100
+
+  [iNaturalist] fetching up to 100 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 100 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 100 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Corn_(maize)___Common_rust_: 0
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___Northern_Leaf_Blight
+  Lab images    :  1162
+  Real-world    :   126  (in Corn_(maize)___Northern_Leaf_Blight/)
+  Need to fetch :   174
+
+  [iNaturalist] fetching up to 174 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 174 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Corn_(maize)___Northern_Leaf_Blight: 0
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___healthy
+  Lab images    :   949
+  Real-world    :   800  (in Corn_(maize)___healthy/)
+  Need to fetch :     0
+  → Already at target. Skipping.
+
+======================================================================
+  DONE — 0 images downloaded across all classes
+  Real-world data saved to: /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+  Next step: retrain with --realworld-dir plant_data/realworld
+======================================================================
+
+nohup: ignoring input
+
+======================================================================
+  MULTI-SOURCE REAL-WORLD DATASET DOWNLOADER
+  Sources: iNaturalist + GBIF + Flickr (CC-licensed)
+  Target : 300 real-world images per class
+  Output : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+======================================================================
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  Lab images    :   504
+  Real-world    :    84  (in Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/)
+  Need to fetch :   216
+
+  [iNaturalist] fetching up to 216 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 216 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot: 0
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___Common_rust_
+  Lab images    :  1192
+  Real-world    :   200  (in Corn_(maize)___Common_rust_/)
+  Need to fetch :   100
+
+  [iNaturalist] fetching up to 100 images …
+  [iNaturalist] got 0 images
+
+  [GBIF] fetching up to 100 images …
+  [GBIF] got 0 images
+
+  [Flickr] fetching up to 100 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Corn_(maize)___Common_rust_: 0
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___Northern_Leaf_Blight
+  Lab images    :  1162
+  Real-world    :   126  (in Corn_(maize)___Northern_Leaf_Blight/)
+  Need to fetch :   174
+
+  [iNaturalist] fetching up to 174 images …
+  [iNaturalist] got 0 images
+
+  [Flickr] fetching up to 174 images …
+  [Flickr] got 0 images
+
+  ✅  Total downloaded for Corn_(maize)___Northern_Leaf_Blight: 0
+
+──────────────────────────────────────────────────────────────────────
+  Corn_(maize)___healthy
+  Lab images    :   949
+  Real-world    :   800  (in Corn_(maize)___healthy/)
+  Need to fetch :     0
+  → Already at target. Skipping.
+
+======================================================================
+  DONE — 0 images downloaded across all classes
+  Real-world data saved to: /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+  Next step: retrain with --realworld-dir plant_data/realworld
+======================================================================
+

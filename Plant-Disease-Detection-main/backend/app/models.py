@@ -47,6 +47,13 @@ class PredictionResponse(BaseModel):
     unsupported_message: Optional[str] = None
     best_guess: Optional[str] = None
     best_guess_score: Optional[float] = None
+    is_ood: bool = False
+    prediction_entropy: Optional[float] = None
+    scene_warning: bool = False
+    scene_message: Optional[str] = None
+    outdoor_note: Optional[str] = None
+    uncertainty_detected: bool = False
+    max_confidence: Optional[float] = None
 
 
 class Prediction(BaseModel):

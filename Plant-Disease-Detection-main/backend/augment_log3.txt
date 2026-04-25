@@ -1,0 +1,61 @@
+nohup: ignoring input
+
+🌿 Sparse Class Augmentation
+======================================================================
+  Target per class : 100
+  Realworld dir    : /home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/plant_data/realworld
+
+  🔧 Grape___Esca_(Black_Measles)                           :   21 → 100 (need 79, 50x per source)
+/home/satveer-gurjar/Desktop/plant/plant-disease-detection/Plant-Disease-Detection-main/backend/augment_sparse_classes.py:104: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.getdata())
+     → Generated 30 augmented images
+  🔧 Potato___healthy                                       :   21 → 100 (need 79, 50x per source)
+     → Generated 30 augmented images
+  🔧 Tomato___Bacterial_spot                                :   22 → 100 (need 78, 39x per source)
+     → Generated 78 augmented images
+  🔧 Tomato___Early_blight                                  :   42 → 100 (need 58, 29x per source)
+     → Generated 38 augmented images
+  🔧 Tomato___Late_blight                                   :   21 → 100 (need 79, 50x per source)
+     → Generated 30 augmented images
+  ❌ Tomato___Leaf_Mold                                     : no source images to augment!
+  🔧 Tomato___Spider_mites Two-spotted_spider_mite          :   42 → 100 (need 58, 29x per source)
+     → Generated 38 augmented images
+  🔧 Tomato___Target_Spot                                   :   42 → 100 (need 58, 29x per source)
+     → Generated 38 augmented images
+  🔧 Tomato___healthy                                       :   21 → 100 (need 79, 50x per source)
+     → Generated 30 augmented images
+
+  Total generated: 312 images
+
+======================================================================
+  CURRENT REALWORLD COUNTS AFTER AUGMENTATION
+======================================================================
+  ✅   238  ███████████                               Apple___Apple_scab
+  ✅   200  ██████████                                Apple___Black_rot
+  ✅   793  ███████████████████████████████████████   Apple___Cedar_apple_rust
+  ✅   766  ██████████████████████████████████████    Apple___healthy
+  ⚠️     84  ████                                      Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot
+  ✅   200  ██████████                                Corn_(maize)___Common_rust_
+  ⚠️    126  ██████                                    Corn_(maize)___Northern_Leaf_Blight
+  ✅   800  ████████████████████████████████████████  Corn_(maize)___healthy
+  ✅   200  ██████████                                Grape___Black_rot
+  ⚠️     51  ██                                        Grape___Esca_(Black_Measles)
+  ⚠️    105  █████                                     Grape___Leaf_blight_(Isariopsis_Leaf_Spot)
+  ✅   725  ████████████████████████████████████      Grape___healthy
+  ⚠️    126  ██████                                    Potato___Early_blight
+  ✅   200  ██████████                                Potato___Late_blight
+  ⚠️     51  ██                                        Potato___healthy
+  ⚠️    100  █████                                     Tomato___Bacterial_spot
+  ⚠️     80  ████                                      Tomato___Early_blight
+  ⚠️     73  ███                                       Tomato___Late_blight
+  ❌     0                                            Tomato___Leaf_Mold
+  ⚠️     63  ███                                       Tomato___Septoria_leaf_spot
+  ⚠️     80  ████                                      Tomato___Spider_mites Two-spotted_spider_mite
+  ⚠️     80  ████                                      Tomato___Target_Spot
+  ⚠️     63  ███                                       Tomato___Tomato_Yellow_Leaf_Curl_Virus
+  ⚠️    168  ████████                                  Tomato___Tomato_mosaic_virus
+  ⚠️     51  ██                                        Tomato___healthy
+
+  TOTAL: 5423 real-world images
+
+✅ Done! Now retrain with: python train_combined.py --skip-download
